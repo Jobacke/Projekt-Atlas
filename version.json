@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Erstveröffentlichung: Interaktive Dark-Cockpit Informations-Landkarte für Web-Apps, Mac-Dienste, Apple-Kurzbefehle, Hardware/NFC und neue Projekt-Ideen"
+  "notes": "CNAME für atlas.vjbackhaus.de hinzugefügt und für GitHub Pages veröffentlicht"
 }

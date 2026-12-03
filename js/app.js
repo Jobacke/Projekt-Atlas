@@ -1423,7 +1423,7 @@
   });
 
   el.btnResetLayout.addEventListener('click', () => {
-    if (!confirm('Alle eigenen Änderungen verwerfen und die Standard-Landkarte (v1.0.0) wiederherstellen?')) return;
+    if (!confirm(`Alle eigenen Änderungen verwerfen und die Standard-Landkarte (v${window.ATLAS_VERSION}) wiederherstellen?`)) return;
     localStorage.removeItem(STORAGE_KEY);
     data = cloneDefault();
     el.backupModal.hidden = true;
