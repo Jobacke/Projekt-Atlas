@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07090f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Projekt-Atlas">
+  <title>Projekt-Atlas · Informations-Landkarte</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-row topbar-main">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="./icons/icon.svg" alt="" width="30" height="30">
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-line">
+              <h1>Projekt-Atlas</h1>
+              <span class="version-badge" id="headerVersion" title="Aktuelle App-Version">v1.0.0</span>
+            </div>
+            <p class="brand-sub" id="statsSummary">Informations-Landkarte · Lädt…</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Suche nach App, Kurzbefehl, Dienst, Domain…"
+            autocomplete="off"
+            aria-label="Projekte und Kurzbefehle durchsuchen"
+          >
+          <button type="button" class="search-clear" id="searchClear" aria-label="Suche leeren" hidden>×</button>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="view-switch" role="tablist" aria-label="Ansicht wechseln">
+            <button type="button" class="view-btn active" data-view="board" role="tab" aria-selected="true" title="Whiteboard-Ansicht">
+              <span>🗺️</span><span class="btn-label">Whiteboard</span>
+            </button>
+            <button type="button" class="view-btn" data-view="list" role="tab" aria-selected="false" title="Kompakte Listen-Ansicht">
+              <span>📋</span><span class="btn-label">Liste</span>
+            </button>
+          </div>
+
+          <button type="button" class="action-btn primary" id="btnNewCard" title="Neue Karte anlegen">
+            <span>＋</span><span class="btn-label">Karte</span>
+          </button>
+
+          <button type="button" class="action-btn" id="btnConnectMode" title="Zwei Karten mit einer Linie verbinden">
+            <span>⤳</span><span class="btn-label">Verbinden</span>
+          </button>
+
+          <button type="button" class="action-btn" id="btnEditLock" title="Karten-Verschieben umschalten">
+            <span id="lockIcon">🔓</span><span class="btn-label" id="lockLabel">Verschieben</span>
+          </button>
+
+          <button type="button" class="action-btn icon-only" id="btnBackup" title="Sicherung (JSON Export / Import & Reset)">
+            <span>💾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Island Quick Jump Strip -->
+      <div class="topbar-row topbar-filters">
+        <div class="filter-group" id="filterPills" role="group" aria-label="Filter nach Typ oder Automatik">
+          <button type="button" class="pill active" data-filter="all">Alle</button>
+          <button type="button" class="pill pill-auto" data-filter="auto">⚡ Läuft automatisch</button>
+          <button type="button" class="pill" data-filter="webapp">🌐 Web-Apps</button>
+          <button type="button" class="pill" data-filter="shortcut">📱 Kurzbefehle</button>
+          <button type="button" class="pill" data-filter="daemon">🖥️ Mac-Dienste</button>
+          <button type="button" class="pill" data-filter="hardware">📡 Hardware/NFC</button>
+          <button type="button" class="pill pill-idea" data-filter="idea">✨ Ideen (5)</button>
+        </div>
+
+        <div class="island-jumps" id="islandJumps" aria-label="Direkt zu Themen-Insel springen"></div>
+      </div>
+    </header>
+
+    <!-- Connect Mode Banner -->
+    <div class="connect-banner" id="connectBanner" hidden>
+      <span id="connectBannerText">Verbindungs-Modus aktiv: Klicke zuerst die <strong>Quell-Karte</strong> an.</span>
+      <button type="button" class="action-btn small" id="btnCancelConnect">Abbrechen</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="workspace" id="workspace">
+      <!-- Interactive Whiteboard View -->
+      <section class="board-viewport" id="boardViewport" aria-label="Interaktives Whiteboard">
+        <div class="board-grid" id="boardGrid"></div>
+
+        <div class="board-world" id="boardWorld">
+          <!-- Topic Island Zones -->
+          <div class="islands-layer" id="islandsLayer"></div>
+
+          <!-- Glowing SVG Connection Edges -->
+          <svg class="edges-layer" id="edgesLayer" width="3200" height="2200" viewBox="0 0 3200 2200" aria-hidden="true">
+            <defs>
+              <filter id="edgeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+              </marker>
+              <marker id="arrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f5b82e"/>
+              </marker>
+              <marker id="arrowCrimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ff2a5c"/>
+              </marker>
+              <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa"/>
+              </marker>
+              <marker id="arrowPink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6"/>
+              </marker>
+            </defs>
+            <g id="edgesGroup"></g>
+            <g id="edgeLabelsGroup"></g>
+          </svg>
+
+          <!-- Project & Automation Cards -->
+          <div class="nodes-layer" id="nodesLayer"></div>
+        </div>
+
+        <!-- Floating Legend (Bottom Left) -->
+        <div class="hud-legend" id="hudLegend">
+          <span class="legend-item"><i class="dot dot-auto"></i>Läuft automatisch</span>
+          <span class="legend-item"><i class="dot dot-active"></i>Aktiv</span>
+          <span class="legend-item"><i class="dot dot-wip"></i>In Arbeit</span>
+          <span class="legend-item"><i class="dot dot-idea"></i>Idee</span>
+          <span class="legend-sep">·</span>
+          <span class="legend-item"><i class="line-sample solid"></i>Datenfluss</span>
+          <span class="legend-item"><i class="line-sample dashed"></i>Geplant</span>
+        </div>
+
+        <!-- Floating Zoom Controls (Bottom Center/Left on Mobile) -->
+        <div class="hud-controls" aria-label="Zoom-Steuerung">
+          <button type="button" class="hud-btn" id="btnZoomOut" title="Herauszoomen (−)">−</button>
+          <span class="zoom-readout" id="zoomReadout">100%</span>
+          <button type="button" class="hud-btn" id="btnZoomIn" title="Hineinzoomen (+)">+</button>
+          <button type="button" class="hud-btn wide" id="btnFitAll" title="Gesamte Landkarte einpassen">🎯 Einpassen</button>
+        </div>
+
+        <!-- Interactive Minimap (Bottom Right, Desktop/Tablet) -->
+        <div class="minimap-wrap" id="minimapWrap" aria-label="Übersichtskarte">
+          <div class="minimap-header">
+            <span>Übersicht</span>
+            <span class="minimap-hint">Klicken zum Springen</span>
+          </div>
+          <canvas id="minimapCanvas" width="180" height="118"></canvas>
+        </div>
+      </section>
+
+      <!-- Compact List View (for iPhone & quick scanning) -->
+      <section class="list-view" id="listView" hidden aria-label="Listen-Ansicht aller Projekte">
+        <div class="list-container" id="listContainer"></div>
+      </section>
+
+      <!-- Slide-Over Detail / Edit Inspector Drawer -->
+      <aside class="inspector" id="inspector" aria-label="Projekt-Steckbrief" hidden>
+        <div class="inspector-header">
+          <div class="inspector-title-wrap">
+            <span class="inspector-icon" id="inspIcon">🧭</span>
+            <div>
+              <h2 id="inspTitle">Titel</h2>
+              <div class="inspector-badges" id="inspBadges"></div>
+            </div>
+          </div>
+          <button type="button" class="close-btn" id="btnCloseInspector" aria-label="Steckbrief schließen">×</button>
+        </div>
+
+        <!-- View Mode -->
+        <div class="inspector-body" id="inspViewBody">
+          <p class="insp-summary" id="inspSummary"></p>
+
+          <div class="insp-actions-bar" id="inspQuickActions"></div>
+
+          <div class="insp-section" id="inspTriggerSection" hidden>
+            <h3>⚡ Automatischer Auslöser / Zeitplan</h3>
+            <div class="insp-trigger-box" id="inspTrigger"></div>
+          </div>
+
+          <div class="insp-section" id="inspShortcutsSection" hidden>
+            <h3>📱 Enthaltene Apple-Kurzbefehle (<span id="inspShortcutCount">0</span>)</h3>
+            <div class="shortcut-tags" id="inspShortcuts"></div>
+          </div>
+
+          <div class="insp-section" id="inspMetaSection">
+            <h3>📌 Technische Eckdaten</h3>
+            <dl class="meta-grid" id="inspMeta"></dl>
+          </div>
+
+          <div class="insp-section" id="inspLinksSection">
+            <h3>🔗 Verknüpfungen auf der Landkarte</h3>
+            <div class="conn-list" id="inspConnections"></div>
+            <button type="button" class="action-btn small full-width" id="btnAddConnFromInsp">＋ Verbindung von dieser Karte ziehen</button>
+          </div>
+
+          <div class="insp-section" id="inspNotesSection">
+            <h3>📝 Persönliche Notizen</h3>
+            <p class="insp-notes" id="inspNotes"></p>
+          </div>
+
+          <div class="inspector-footer-actions">
+            <button type="button" class="action-btn primary" id="btnEditCard">✏️ Bearbeiten</button>
+            <button type="button" class="action-btn" id="btnCenterCard">🎯 Fokussieren</button>
+            <button type="button" class="action-btn danger" id="btnDeleteCard">🗑️ Löschen</button>
+          </div>
+        </div>
+
+        <!-- Edit / Create Mode Form -->
+        <form class="inspector-body" id="inspEditForm" hidden>
+          <input type="hidden" id="editId">
+
+          <div class="form-row two-col">
+            <label>
+              <span>Icon (Emoji)</span>
+              <input type="text" id="editIcon" maxlength="4" value="✨" required>
+            </label>
+            <label>
+              <span>Themen-Insel</span>
+              <select id="editIsland"></select>
+            </label>
+          </div>
+
+          <label>
+            <span>Name / Titel</span>
+            <input type="text" id="editTitle" placeholder="z. B. Ausflugs-Glücksrad" required>
+          </label>
+
+          <div class="form-row two-col">
+            <label>
+              <span>Typ</span>
+              <select id="editType">
+                <option value="webapp">🌐 Web-App / PWA</option>
+                <option value="shortcut">📱 Apple-Kurzbefehl</option>
+                <option value="daemon">🖥️ Mac-Hintergrunddienst</option>
+                <option value="hardware">📡 Hardware / NFC</option>
+                <option value="idea">✨ Neue Idee</option>
+              </select>
+            </label>
+            <label>
+              <span>Status</span>
+              <select id="editStatus">
+                <option value="auto">⚡ Läuft automatisch</option>
+                <option value="active">● Aktiv</option>
+                <option value="wip">◐ In Arbeit</option>
+                <option value="idea">✦ Geplant / Idee</option>
+                <option value="archive">○ Archiviert</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>Kurzbeschreibung</span>
+            <textarea id="editSummary" rows="2" placeholder="Was macht dieses Projekt in 1–2 Sätzen?"></textarea>
+          </label>
+
+          <label>
+            <span>Automatischer Auslöser / Zeitplan (optional)</span>
+            <input type="text" id="editTrigger" placeholder="z. B. Täglich 05:30 Uhr, KeepAlive, bei CarPlay-Verbindung">
+          </label>
+
+          <label>
+            <span>Live-URL (optional)</span>
+            <input type="url" id="editUrl" placeholder="https://…">
+          </label>
+
+          <div class="form-row two-col">
+            <label>
+              <span>GitHub / Repo (optional)</span>
+              <input type="text" id="editRepo" placeholder="Jobacke/…">
+            </label>
+            <label>
+              <span>Version / Dienst-ID (optional)</span>
+              <input type="text" id="editTechId" placeholder="z. B. v1.0.0 oder LaunchAgent">
+            </label>
+          </div>
+
+          <label>
+            <span>Zugehörige Kurzbefehle (kommagetrennt, optional)</span>
+            <textarea id="editShortcuts" rows="2" placeholder="Kurzbefehl 1, Kurzbefehl 2, …"></textarea>
+          </label>
+
+          <label>
+            <span>Persönliche Notizen</span>
+            <textarea id="editNotes" rows="3" placeholder="Tipps, Besonderheiten, Ideen für den nächsten Schritt…"></textarea>
+          </label>
+
+          <div class="inspector-footer-actions">
+            <button type="submit" class="action-btn primary">💾 Speichern</button>
+            <button type="button" class="action-btn" id="btnCancelEdit">Abbrechen</button>
+          </div>
+        </form>
+      </aside>
+    </main>
+
+    <!-- Footer Status & Mandatory Visible Version -->
+    <footer class="statusbar" role="contentinfo">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        <span>Projekt-Atlas</span>
+        <span class="sep">·</span>
+        <strong id="footerVersion">v1.0.0</strong>
+        <span class="sep hide-sm">·</span>
+        <span class="hide-sm" id="saveIndicator">Lokal synchronisiert</span>
+      </div>
+      <div class="status-right">
+        <a href="https://board.vjbackhaus.de/" target="_blank" rel="noopener" class="footer-link">↗ Command Hub</a>
+        <span class="sep">·</span>
+        <span class="hint-text">Ziehen = Schwenken · Rad/Pinch = Zoom</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Backup / Export / Import Modal -->
+  <div class="modal-backdrop" id="backupModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+      <div class="modal-header">
+        <h2 id="backupTitle">💾 Sicherung & Layout verwalten</h2>
+        <button type="button" class="close-btn" id="btnCloseBackup" aria-label="Schließen">×</button>
+      </div>
+      <p class="modal-desc">
+        Deine Änderungen (verschobene Karten, neue Projekte, Verbindungen & Notizen) werden automatisch in diesem Browser gespeichert. Mit Export/Import überträgst du den Stand bequem zwischen Mac und iPhone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="action-btn primary full-width" id="btnExportJson">⬇️ Als JSON-Datei sichern</button>
+        <label class="action-btn full-width file-btn">
+          ⬆️ JSON-Sicherung laden
+          <input type="file" id="inputImportJson" accept=".json,application/json" hidden>
+        </label>
+        <hr class="modal-divider">
+        <button type="button" class="action-btn danger full-width" id="btnResetLayout">↺ Standard-Landkarte (v1.0.0) wiederherstellen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connection Label Modal -->
+  <div class="modal-backdrop" id="connectModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+      <div class="modal-header">
+        <h2 id="connectModalTitle">🔗 Verbindung erstellen</h2>
+        <button type="button" class="close-btn" id="btnCloseConnectModal" aria-label="Schließen">×</button>
+      </div>
+      <p class="modal-desc" id="connectPairPreview"></p>
+      <form id="connectForm" class="modal-form">
+        <label>
+          <span>Beschriftung auf dem Pfeil</span>
+          <input type="text" id="connLabelInput" placeholder="z. B. sendet Daten, startet automatisch, geplant…" required>
+        </label>
+        <label>
+          <span>Linienstil</span>
+          <select id="connKindSelect">
+            <option value="auto">⚡ Animierter Automatik-Datenfluss</option>
+            <option value="active">── Aktive Verbindung</option>
+            <option value="planned">┄┄ Geplante Verbindung</option>
+          </select>
+        </label>
+        <div class="modal-actions inline">
+          <button type="submit" class="action-btn primary">Verbinden</button>
+          <button type="button" class="action-btn" id="btnCancelConnModal">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

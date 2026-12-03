@@ -1,0 +1,18 @@
+{
+  "name": "Projekt-Atlas · Informations-Landkarte",
+  "short_name": "Projekt-Atlas",
+  "description": "Interaktive Dark-Cockpit Informations-Landkarte aller eigenen Web-Apps, Hintergrunddienste, Apple-Kurzbefehle und Ideen.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
