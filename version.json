@@ -1,6 +1,6 @@
 {
-  "version": "1.0.9",
+  "version": "1.0.10",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Stadionuhr v1.2.0 (Braun Studio-Design: Uhr Rot, Sekunden Grün, Stoppuhr Alu-Silber hell) & App-Dashboard v3.2.4 im Atlas dokumentiert"
+  "notes": "Aktuelle Stände synchronisiert: Wohin heute? v1.1.4 (strikte Radien, Tipp-Stepper & 3-fach Sortierung) & Freizeit-Board v1.0.6 (Motorrad-Icon & iPhone-Cockpit)"
 }

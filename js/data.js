@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.9';
-window.ATLAS_SCHEMA = 6;
+window.ATLAS_VERSION = '1.0.10';
+window.ATLAS_SCHEMA = 7;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.9 · Whiteboard PWA',
+      techId: 'v1.0.10 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -404,13 +404,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 2546,
       y: 156,
-      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, Cockpit & Direkt-Wechsel zum Aufgaben-Board.',
+      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, iPhone-Cockpit & Direkt-Wechsel zum Aufgaben-Board.',
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.0.3 · freizeit.vjbackhaus.de',
+      techId: 'v1.0.6 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Kompass-Icon. Verknüpft Wohin heute?, Mopped, Analytics & Kurvenchronik.'
+      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Motorrad-Kompass-Icon (iOS Home-Screen PNGs). Verknüpft Wohin heute?, Mopped, Analytics & Kurvenchronik.'
     },
     {
       id: 'entdeckungen',
@@ -421,13 +421,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 2546,
       y: 424,
-      summary: 'Spontan-Ausflugs-Glücksrad & „Nebel des Krieges“-Entdecker-Karte ab 85579 Neubiberg inkl. Live-Wetter, Apple/Google Maps Direkt-Start & Sammelbuch.',
+      summary: 'Spontan-Ausflugs-Glücksrad & „Nebel des Krieges“-Entdecker-Karte ab 85579 Neubiberg mit strikten Hin-/Rückweg-Radien, Live-Wetter, Apple/Google Maps & Sammelbuch.',
       trigger: '',
       url: 'https://entdeckung.vjbackhaus.de/',
       repo: 'Jobacke/Entdeckungen',
-      techId: 'v1.0.2 · entdeckung.vjbackhaus.de',
+      techId: 'v1.1.4 · entdeckung.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Umgesetztes Projekt aus Ideen-Werkstatt Nr. 1! Direkt-Tabs: ?tab=gluecksrad, ?tab=karte, ?tab=tagebuch. GitHub Pages über /docs.'
+      notes: 'Aus Ideen-Werkstatt Nr. 1! Direktes Tipp-Durchblättern & Wischen, vollständige Zielliste, 3-fach Sortierung (Beste Tipps / Entfernung / Noch im Nebel), Direkt-Tabs ?tab=gluecksrad|karte|tagebuch.'
     },
 
     /* ===================== INSEL 4: RETTUNGSDIENST & WISSEN ===================== */
