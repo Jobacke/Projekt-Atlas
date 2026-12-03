@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Filter- und Insel-Leiste im Header bricht am Mac sauber um (kein Abschneiden mehr) und lässt sich am iPhone flüssig wischen"
+  "notes": "Filter & Suche fahren die Kamera jetzt automatisch zu den passenden Karten; Kopfzeile passt ohne Abschneiden auf jede Fensterbreite (inkl. Cache-Busting ?v=104)"
 }

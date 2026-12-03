@@ -718,8 +718,66 @@
     }
   }
 
+  function fitToNodes(nodesList, animate = true) {
+    const rect = el.boardViewport.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (!nodesList || nodesList.length === 0) return;
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    nodesList.forEach((n) => {
+      const dom = el.nodesLayer.querySelector(`[data-node-id="${n.id}"]`);
+      const h = dom ? dom.offsetHeight : 148;
+      minX = Math.min(minX, n.x - 28);
+      minY = Math.min(minY, n.y - 42);
+      maxX = Math.max(maxX, n.x + CARD_W + 28);
+      maxY = Math.max(maxY, n.y + h + 28);
+    });
+
+    const padX = rect.width < 720 ? 22 : 52;
+    const padTop = rect.width < 720 ? 26 : 44;
+    const padBottom = rect.width > 1020 ? 105 : 68;
+    const bw = Math.max(CARD_W + 60, maxX - minX);
+    const bh = Math.max(180, maxY - minY);
+    const availW = Math.max(200, rect.width - padX * 2);
+    const availH = Math.max(200, rect.height - padTop - padBottom);
+    const scale = Math.min(Math.max(Math.min(availW / bw, availH / bh), MIN_ZOOM), 1.08);
+    const tx = padX + (availW - bw * scale) / 2 - minX * scale;
+    const ty = padTop + (availH - bh * scale) / 2 - minY * scale;
+
+    if (animate) {
+      animateCameraTo(tx, ty, scale);
+    } else {
+      cam = { x: tx, y: ty, scale };
+      applyCamera();
+    }
+  }
+
+  function focusMatchingNodes(animate = true) {
+    if (viewMode !== 'board') return;
+    const hasFilter = activeFilter !== 'all' || searchQuery.trim().length > 0;
+    if (!hasFilter) {
+      fitToScreen(animate);
+      return;
+    }
+    const matching = data.nodes.filter(nodeMatchesFilter);
+    if (matching.length === 1) {
+      centerOnNode(matching[0].id);
+    } else if (matching.length > 1) {
+      fitToNodes(matching, animate);
+    }
+  }
+
   function focusIsland(islandId) {
     if (viewMode !== 'board') setViewMode('board');
+    // If an active filter would completely dim this island, reset filter to 'all' so the island is clearly visible
+    if (activeFilter !== 'all') {
+      const hasVisibleInIsland = data.nodes.some((n) => n.island === islandId && nodeMatchesFilter(n));
+      if (!hasVisibleInIsland) {
+        activeFilter = 'all';
+        el.filterPills.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p.dataset.filter === 'all'));
+        renderAll();
+      }
+    }
     const isl = getIsland(islandId);
     if (!isl) return;
     const rect = el.boardViewport.getBoundingClientRect();
@@ -1270,6 +1328,9 @@
     activeFilter = pill.dataset.filter;
     el.filterPills.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p === pill));
     renderAll();
+    if (viewMode === 'board') {
+      requestAnimationFrame(() => focusMatchingNodes(true));
+    }
   });
 
   el.islandJumps.addEventListener('click', (ev) => {
@@ -1278,10 +1339,15 @@
     focusIsland(chip.dataset.jumpIsland);
   });
 
+  let searchFocusTimer = null;
   el.searchInput.addEventListener('input', () => {
     searchQuery = el.searchInput.value;
     el.searchClear.hidden = searchQuery.length === 0;
     renderAll();
+    clearTimeout(searchFocusTimer);
+    if (viewMode === 'board') {
+      searchFocusTimer = setTimeout(() => focusMatchingNodes(true), 240);
+    }
   });
 
   el.searchClear.addEventListener('click', () => {
@@ -1289,6 +1355,7 @@
     searchQuery = '';
     el.searchClear.hidden = true;
     renderAll();
+    if (viewMode === 'board') focusMatchingNodes(true);
     el.searchInput.focus();
   });
 
