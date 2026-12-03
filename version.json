@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Native macOS-App Stadionuhr (v1.0.0) als eigene Karte unter Mac-Helfer & Brücken inkl. stadionuhr://-Verbindung zum App-Dashboard v3.2.2 hinterlegt"
+  "notes": "Echtzeit-2-Wege-Sync (localhost:47821) zwischen App-Dashboard v3.2.3 und Stadionuhr.app v1.1.0 im Atlas aktualisiert"
 }

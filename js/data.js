@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.7';
-window.ATLAS_SCHEMA = 4;
+window.ATLAS_VERSION = '1.0.8';
+window.ATLAS_SCHEMA = 5;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -236,9 +236,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.2 · board.vjbackhaus.de',
+      techId: 'v3.2.3 · board.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer Stadionuhr: startet am Mac (Safari/Board.app) direkt die native Stadionuhr.app (stadionuhr://) inkl. Live-Stoppuhr-Übergabe, in Comet Document-PiP + 1-Klick-Mac-App-Übergabe und am iPhone Canvas-PiP.'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer Stadionuhr: startet am Mac (Safari/Board.app) direkt die native Stadionuhr.app (stadionuhr://) inkl. Echtzeit-2-Wege-Sync über localhost:47821, in Comet Document-PiP + 1-Klick-Mac-App-Übergabe und am iPhone Canvas-PiP.'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.7 · Whiteboard PWA',
+      techId: 'v1.0.8 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -612,9 +612,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: 'Per Pop-out im Board (stadionuhr://), Menüleiste oder Spotlight',
       url: 'stadionuhr://open',
       repo: 'scratch/stadionuhr-mac',
-      techId: 'v1.0.0 · ~/Applications/Stadionuhr.app',
+      techId: 'v1.1.0 · ~/Applications/Stadionuhr.app',
       shortcuts: [],
-      notes: 'Swift/AppKit-NSPanel ohne Fokus-Klau: frei verschieb- & skalierbar, 1-Klick-Umschalter Kompakt ↔ Große Ziffern (Beide / Uhr / Stoppuhr), Start/Stop/Runde/Reset, kopierbares Rundenprotokoll, Deckkraft-Stufen, Pin-Schalter & Menüleisten-Timer.'
+      notes: 'Swift/AppKit-NSPanel ohne Fokus-Klau: frei verschieb- & skalierbar, 1-Klick-Umschalter Kompakt ↔ Große Ziffern (Beide / Uhr / Stoppuhr), Start/Stop/Runde/Reset, kopierbares Rundenprotokoll, Deckkraft-Stufen, Pin-Schalter, Menüleisten-Timer & lokaler 2-Wege-Sync (localhost:47821) mit dem Board.'
     },
 
     /* ===================== INSEL 6: IDEEN-WERKSTATT (4 NÄCHSTE PROJEKTE) ===================== */
@@ -705,7 +705,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-board-cockpit', from: 'app-dashboard', to: 'gesundheitscockpit', label: 'App-Start', kind: 'active' },
     { id: 'e-board-mopped', from: 'app-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
     { id: 'e-dock-board', from: 'board-dock-bar', to: 'app-dashboard', label: 'Mac-Dock-Starter', kind: 'auto' },
-    { id: 'e-board-stadionuhr', from: 'app-dashboard', to: 'stadionuhr-mac', label: 'stadionuhr:// Sync', kind: 'active' },
+    { id: 'e-board-stadionuhr', from: 'app-dashboard', to: 'stadionuhr-mac', label: '2-Wege-Sync :47821', kind: 'auto' },
 
     /* Freizeit, Mopped & Sport */
     { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },

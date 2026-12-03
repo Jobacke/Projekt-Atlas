@@ -238,6 +238,22 @@
       }
     }
 
+    if (curSchema < 5) {
+      ['app-dashboard', 'stadionuhr-mac', 'projekt-atlas'].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.techId = defNode.techId;
+          curNode.notes = defNode.notes;
+        }
+      });
+      const edge = (parsed.edges || []).find((e) => e.id === 'e-board-stadionuhr');
+      if (edge) {
+        edge.label = '2-Wege-Sync :47821';
+        edge.kind = 'auto';
+      }
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {
