@@ -464,7 +464,6 @@ button, input, select, textarea {
   width: 3200px;
   height: 2200px;
   transform-origin: 0 0;
-  will-change: transform;
 }
 
 /* Topic Islands */
@@ -552,6 +551,9 @@ button, input, select, textarea {
 
 .edge-path.kind-auto {
   stroke-dasharray: 8 6;
+}
+
+.edge-group.highlighted .edge-path.kind-auto {
   animation: flowDash 1.4s linear infinite;
 }
 
@@ -616,7 +618,7 @@ button, input, select, textarea {
   position: absolute;
   width: 274px;
   border-radius: 15px;
-  background: var(--bg-card);
+  background: rgba(17, 23, 38, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 2.5px solid var(--node-color, var(--accent-cyan));
   box-shadow: var(--shadow-card);
@@ -626,8 +628,6 @@ button, input, select, textarea {
   gap: 7px;
   cursor: pointer;
   transition: box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease, transform 0.15s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .node-card:hover {

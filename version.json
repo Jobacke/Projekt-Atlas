@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "CNAME für atlas.vjbackhaus.de hinzugefügt und für GitHub Pages veröffentlicht"
+  "notes": "Performance-Optimierung für Mac & iPhone: SVG-Weichzeichner, Dauer-Animation im Leerlauf und 30x Karten-Blur entfernt (spürbar weniger CPU-/Grafiklast)"
 }

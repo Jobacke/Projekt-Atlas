@@ -496,7 +496,6 @@
       glowPath.setAttribute('d', d);
       glowPath.setAttribute('class', 'edge-path-glow');
       glowPath.setAttribute('stroke', color);
-      glowPath.setAttribute('filter', 'url(#edgeGlow)');
 
       const mainPath = document.createElementNS(svgNS, 'path');
       mainPath.setAttribute('d', d);
