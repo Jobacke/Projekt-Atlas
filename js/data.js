@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.6';
-window.ATLAS_SCHEMA = 3;
+window.ATLAS_VERSION = '1.0.7';
+window.ATLAS_SCHEMA = 4;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -66,7 +66,7 @@ window.ATLAS_DEFAULT_DATA = {
       x: 1140,
       y: 820,
       w: 360,
-      h: 610
+      h: 796
     },
     {
       id: 'ideen-werkstatt',
@@ -232,13 +232,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 1172,
       y: 210,
-      summary: 'Deine zentrale Startseite für Mac & iPhone: alle Web-Apps, Kurznotiz, Chronograph-Stoppuhr, schwebende Stadionuhr (PiP) & Live-Lage-Kachel.',
+      summary: 'Deine zentrale Startseite für Mac & iPhone: alle Web-Apps, Kurznotiz, Chronograph-Stoppuhr, schwebende Stadionuhr & Live-Lage-Kachel.',
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.0 · board.vjbackhaus.de',
+      techId: 'v3.2.2 · board.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer, schwebender Stadionuhr (Document-PiP in Comet/Chrome, Live-Canvas-Video-PiP in Safari/iPhone) mit Umschalter Kompakt ↔ Große Ziffern und Fokus-Modi (Beide / Nur Uhr / Nur Stoppuhr).'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer Stadionuhr: startet am Mac (Safari/Board.app) direkt die native Stadionuhr.app (stadionuhr://) inkl. Live-Stoppuhr-Übergabe, in Comet Document-PiP + 1-Klick-Mac-App-Übergabe und am iPhone Canvas-PiP.'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.6 · Whiteboard PWA',
+      techId: 'v1.0.7 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -599,6 +599,23 @@ window.ATLAS_DEFAULT_DATA = {
       shortcuts: [],
       notes: 'Logdatei unter ~/.gemini/antigravity/prompt_bridge.log.'
     },
+    {
+      id: 'stadionuhr-mac',
+      island: 'mac-bruecken',
+      title: 'Stadionuhr (Mac-App)',
+      icon: '⏱️',
+      type: 'daemon',
+      status: 'active',
+      x: 1183,
+      y: 1440,
+      summary: 'Native schwebende macOS-Stadionuhr & Stoppuhr (Always-on-Top über allen Fenstern & Vollbild-Apps) — läuft komplett unabhängig vom Browser.',
+      trigger: 'Per Pop-out im Board (stadionuhr://), Menüleiste oder Spotlight',
+      url: 'stadionuhr://open',
+      repo: 'scratch/stadionuhr-mac',
+      techId: 'v1.0.0 · ~/Applications/Stadionuhr.app',
+      shortcuts: [],
+      notes: 'Swift/AppKit-NSPanel ohne Fokus-Klau: frei verschieb- & skalierbar, 1-Klick-Umschalter Kompakt ↔ Große Ziffern (Beide / Uhr / Stoppuhr), Start/Stop/Runde/Reset, kopierbares Rundenprotokoll, Deckkraft-Stufen, Pin-Schalter & Menüleisten-Timer.'
+    },
 
     /* ===================== INSEL 6: IDEEN-WERKSTATT (4 NÄCHSTE PROJEKTE) ===================== */
     {
@@ -688,6 +705,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-board-cockpit', from: 'app-dashboard', to: 'gesundheitscockpit', label: 'App-Start', kind: 'active' },
     { id: 'e-board-mopped', from: 'app-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
     { id: 'e-dock-board', from: 'board-dock-bar', to: 'app-dashboard', label: 'Mac-Dock-Starter', kind: 'auto' },
+    { id: 'e-board-stadionuhr', from: 'app-dashboard', to: 'stadionuhr-mac', label: 'stadionuhr:// Sync', kind: 'active' },
 
     /* Freizeit, Mopped & Sport */
     { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },

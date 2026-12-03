@@ -212,6 +212,32 @@
       if (atlasNode) atlasNode.techId = 'v1.0.6 · Whiteboard PWA';
     }
 
+    if (curSchema < 4) {
+      const mb = parsed.islands.find((i) => i.id === 'mac-bruecken');
+      if (mb) mb.h = Math.max(mb.h || 610, 796);
+
+      if (!parsed.nodes.some((n) => n.id === 'stadionuhr-mac')) {
+        const defStadion = defaults.nodes.find((n) => n.id === 'stadionuhr-mac');
+        if (defStadion) parsed.nodes.push(defStadion);
+      }
+
+      const defBoard = defaults.nodes.find((n) => n.id === 'app-dashboard');
+      const boardNode = parsed.nodes.find((n) => n.id === 'app-dashboard');
+      if (boardNode && defBoard) {
+        boardNode.summary = defBoard.summary;
+        boardNode.techId = defBoard.techId;
+        boardNode.notes = defBoard.notes;
+      }
+
+      const atlasNode = parsed.nodes.find((n) => n.id === 'projekt-atlas');
+      if (atlasNode) atlasNode.techId = 'v1.0.7 · Whiteboard PWA';
+
+      if (!parsed.edges.some((e) => e.id === 'e-board-stadionuhr')) {
+        const defEdge = defaults.edges.find((e) => e.id === 'e-board-stadionuhr');
+        if (defEdge) parsed.edges.push(defEdge);
+      }
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {

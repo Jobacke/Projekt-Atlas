@@ -1,6 +1,6 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "App-Dashboard v3.2.0 im Atlas aktualisiert: Schwebende Stadionuhr (Document-PiP für Comet/Chrome + Canvas-Video-PiP für Safari/iPhone, Kompakt ↔ Große Ziffern & Fokus-Modi) dokumentiert"
+  "notes": "Native macOS-App Stadionuhr (v1.0.0) als eigene Karte unter Mac-Helfer & Brücken inkl. stadionuhr://-Verbindung zum App-Dashboard v3.2.2 hinterlegt"
 }
