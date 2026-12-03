@@ -150,6 +150,66 @@
     return JSON.parse(JSON.stringify(window.ATLAS_DEFAULT_DATA));
   }
 
+  function migrateStateIfNeeded(parsed) {
+    const curSchema = Number(parsed.schema || 1);
+    if (curSchema >= window.ATLAS_SCHEMA) return parsed;
+
+    const defaults = cloneDefault();
+    if (curSchema < 2) {
+      // 1. Expand & rename Mopped/Sport island to Freizeit, Mopped & Sport
+      const ms = parsed.islands.find((i) => i.id === 'mopped-sport');
+      if (ms) {
+        ms.title = 'Freizeit, Mopped & Sport';
+        ms.shortTitle = 'Freizeit & Sport';
+        ms.icon = '🧭';
+        ms.w = Math.max(ms.w || 660, 980);
+      }
+      const iw = parsed.islands.find((i) => i.id === 'ideen-werkstatt');
+      if (iw && iw.title && iw.title.includes('5 nächsten')) {
+        iw.title = 'Ideen-Werkstatt · Die 4 nächsten Projekte';
+      }
+
+      // 2. Graduate old idea #1 ("idee-ausflug") and add new live web apps
+      parsed.nodes = parsed.nodes.filter((n) => n.id !== 'idee-ausflug');
+      ['freizeit-dashboard', 'entdeckungen'].forEach((id) => {
+        if (!parsed.nodes.some((n) => n.id === id)) {
+          const defNode = defaults.nodes.find((n) => n.id === id);
+          if (defNode) parsed.nodes.push(defNode);
+        }
+      });
+
+      // Keep version badges on Board & Atlas fresh
+      const boardNode = parsed.nodes.find((n) => n.id === 'app-dashboard');
+      if (boardNode) boardNode.techId = 'v3.1.5 · board.vjbackhaus.de';
+      const atlasNode = parsed.nodes.find((n) => n.id === 'projekt-atlas');
+      if (atlasNode) atlasNode.techId = 'v1.0.5 · Whiteboard PWA';
+
+      // 3. Replace planned ausflug edge with live connections
+      parsed.edges = (parsed.edges || []).filter((e) => e.id !== 'e-ausflug-mopped');
+      [
+        'e-board-freizeit',
+        'e-freizeit-entdeckungen',
+        'e-freizeit-mopped',
+        'e-freizeit-strava',
+        'e-entdeckungen-mopped'
+      ].forEach((edgeId) => {
+        if (!parsed.edges.some((e) => e.id === edgeId)) {
+          const defEdge = defaults.edges.find((e) => e.id === edgeId);
+          if (defEdge) parsed.edges.push(defEdge);
+        }
+      });
+    }
+
+    parsed.schema = window.ATLAS_SCHEMA;
+    parsed.version = window.ATLAS_VERSION;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+    } catch {
+      // ignore storage quota
+    }
+    return parsed;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -158,7 +218,7 @@
       if (!parsed || !Array.isArray(parsed.nodes) || !Array.isArray(parsed.islands)) {
         return cloneDefault();
       }
-      return parsed;
+      return migrateStateIfNeeded(parsed);
     } catch {
       return cloneDefault();
     }

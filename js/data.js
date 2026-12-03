@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.4';
-window.ATLAS_SCHEMA = 1;
+window.ATLAS_VERSION = '1.0.5';
+window.ATLAS_SCHEMA = 2;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -34,14 +34,14 @@ window.ATLAS_DEFAULT_DATA = {
     },
     {
       id: 'mopped-sport',
-      title: 'Mopped, Rad & Sport',
-      shortTitle: 'Mopped & Sport',
-      icon: '🏍️',
+      title: 'Freizeit, Mopped & Sport',
+      shortTitle: 'Freizeit & Sport',
+      icon: '🧭',
       color: '#f5b82e',
       marker: 'arrowGold',
       x: 1880,
       y: 80,
-      w: 660,
+      w: 980,
       h: 660
     },
     {
@@ -70,7 +70,7 @@ window.ATLAS_DEFAULT_DATA = {
     },
     {
       id: 'ideen-werkstatt',
-      title: 'Ideen-Werkstatt · Die 5 nächsten Projekte',
+      title: 'Ideen-Werkstatt · Die 4 nächsten Projekte',
       shortTitle: 'Ideen',
       icon: '✨',
       color: '#f472b6',
@@ -236,9 +236,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.1.0 · board.vjbackhaus.de',
+      techId: 'v3.1.5 · board.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des gesamten Ökosystems. Bindet alle vjbackhaus.de-Apps mit Schnelllinks ein.'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board im Header, Dock & Footer.'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.4 · Whiteboard PWA',
+      techId: 'v1.0.5 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -394,6 +394,40 @@ window.ATLAS_DEFAULT_DATA = {
       techId: '1 Kurzbefehl',
       shortcuts: ['Zwift-Fokus'],
       notes: 'Passende Zwift-Unterlagen liegen zusätzlich in Documents/Zwift.'
+    },
+    {
+      id: 'freizeit-dashboard',
+      island: 'mopped-sport',
+      title: 'Freizeit-Board (App-Dashboard II)',
+      icon: '🧭',
+      type: 'webapp',
+      status: 'active',
+      x: 2546,
+      y: 156,
+      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, Cockpit & Direkt-Wechsel zum Aufgaben-Board.',
+      trigger: '',
+      url: 'https://freizeit.vjbackhaus.de/',
+      repo: 'Jobacke/Freizeit-Dashboard',
+      techId: 'v1.0.3 · freizeit.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Kompass-Icon. Verknüpft Wohin heute?, Mopped, Analytics & Kurvenchronik.'
+    },
+    {
+      id: 'entdeckungen',
+      island: 'mopped-sport',
+      title: 'Wohin heute? (Entdecker-Karte)',
+      icon: '🎡',
+      type: 'webapp',
+      status: 'active',
+      x: 2546,
+      y: 424,
+      summary: 'Spontan-Ausflugs-Glücksrad & „Nebel des Krieges“-Entdecker-Karte ab 85579 Neubiberg inkl. Live-Wetter, Apple/Google Maps Direkt-Start & Sammelbuch.',
+      trigger: '',
+      url: 'https://entdeckung.vjbackhaus.de/',
+      repo: 'Jobacke/Entdeckungen',
+      techId: 'v1.0.2 · entdeckung.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Umgesetztes Projekt aus Ideen-Werkstatt Nr. 1! Direkt-Tabs: ?tab=gluecksrad, ?tab=karte, ?tab=tagebuch. GitHub Pages über /docs.'
     },
 
     /* ===================== INSEL 4: RETTUNGSDIENST & WISSEN ===================== */
@@ -566,24 +600,7 @@ window.ATLAS_DEFAULT_DATA = {
       notes: 'Logdatei unter ~/.gemini/antigravity/prompt_bridge.log.'
     },
 
-    /* ===================== INSEL 6: IDEEN-WERKSTATT (5 NEUE PROJEKTE) ===================== */
-    {
-      id: 'idee-ausflug',
-      island: 'ideen-werkstatt',
-      title: '1. „Wohin heute?“ Ausflugs-Rad',
-      icon: '🎡',
-      type: 'idea',
-      status: 'idea',
-      x: 1616,
-      y: 886,
-      summary: 'Spontan-Ausflugs-Glücksrad für Mopped, Rad & zu Fuß inkl. Wetter-Check & Entdecker-Karte („Nebel des Krieges“).',
-      trigger: '',
-      url: '',
-      repo: 'Geplant · Nr. 1',
-      techId: 'Idee · Alltag + Fun',
-      shortcuts: [],
-      notes: 'Filter: Verkehrsmittel, Zeitbudget, Stimmung + Direkt-Start in Apple/Google Maps.'
-    },
+    /* ===================== INSEL 6: IDEEN-WERKSTATT (4 NÄCHSTE PROJEKTE) ===================== */
     {
       id: 'idee-werkstatt',
       island: 'ideen-werkstatt',
@@ -591,7 +608,7 @@ window.ATLAS_DEFAULT_DATA = {
       icon: '🔧',
       type: 'idea',
       status: 'idea',
-      x: 1924,
+      x: 1680,
       y: 886,
       summary: 'Foto-Pins für Keller & Garage, Verleih-Tracker mit WhatsApp-Stubser, TÜV-/Ablauf-Radar & NFC-Kisten.',
       trigger: '',
@@ -608,7 +625,7 @@ window.ATLAS_DEFAULT_DATA = {
       icon: '📰',
       type: 'idea',
       status: 'idea',
-      x: 2232,
+      x: 2056,
       y: 886,
       summary: 'Werbefreies Rätsel- & Kopf-Fit-Pult: „Wo liegt das?“-Karte, „Wann war das?“, Tages-Worträtsel & Challenge-Link.',
       trigger: '',
@@ -625,7 +642,7 @@ window.ATLAS_DEFAULT_DATA = {
       icon: '🥨',
       type: 'idea',
       status: 'idea',
-      x: 1756,
+      x: 1680,
       y: 1134,
       summary: 'Private Karte der besten Cafés, Biergärten & Einkehr-Tipps + Kühlschrank-Orakel & Biergarten-Wetter-Ampel.',
       trigger: '',
@@ -642,7 +659,7 @@ window.ATLAS_DEFAULT_DATA = {
       icon: '📻',
       type: 'idea',
       status: 'idea',
-      x: 2088,
+      x: 2056,
       y: 1134,
       summary: 'Retro-Radio mit Jahres-Drehregler (1950–heute): Nr.-1-Hits, damalige Preise, Kuriositäten & Geburtstags-Zeitreise.',
       trigger: '',
@@ -672,7 +689,12 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-board-mopped', from: 'app-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
     { id: 'e-dock-board', from: 'board-dock-bar', to: 'app-dashboard', label: 'Mac-Dock-Starter', kind: 'auto' },
 
-    /* Mopped & Sport */
+    /* Freizeit, Mopped & Sport */
+    { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },
+    { id: 'e-freizeit-entdeckungen', from: 'freizeit-dashboard', to: 'entdeckungen', label: 'App-Start & Cockpit', kind: 'active' },
+    { id: 'e-freizeit-mopped', from: 'freizeit-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
+    { id: 'e-freizeit-strava', from: 'freizeit-dashboard', to: 'strava-analytics', label: 'App-Start', kind: 'active' },
+    { id: 'e-entdeckungen-mopped', from: 'entdeckungen', to: 'moppedtagebuch', label: 'Spontan-Touren', kind: 'active' },
     { id: 'e-kbmopped-tagebuch', from: 'kb-mopped', to: 'moppedtagebuch', label: 'RideLink Auto', kind: 'auto' },
     { id: 'e-kbzwift-strava', from: 'kb-zwift', to: 'strava-analytics', label: 'Training & Fokus', kind: 'active' },
 
@@ -683,7 +705,6 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-kbrd-wissen', from: 'kb-rd', to: 'wissen-rd', label: 'Vorlesen', kind: 'active' },
 
     /* Geplante Ideen-Verbindungen */
-    { id: 'e-werkstatt-nfc', from: 'idee-werkstatt', to: 'nfc-sticker', label: 'geplant: NFC-Kisten', kind: 'planned' },
-    { id: 'e-ausflug-mopped', from: 'idee-ausflug', to: 'moppedtagebuch', label: 'geplant: Touren-Ziel', kind: 'planned' }
+    { id: 'e-werkstatt-nfc', from: 'idee-werkstatt', to: 'nfc-sticker', label: 'geplant: NFC-Kisten', kind: 'planned' }
   ]
 };

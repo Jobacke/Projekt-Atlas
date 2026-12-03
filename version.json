@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Filter & Suche fahren die Kamera jetzt automatisch zu den passenden Karten; Kopfzeile passt ohne Abschneiden auf jede Fensterbreite (inkl. Cache-Busting ?v=104)"
+  "notes": "Freizeit-Board (freizeit.vjbackhaus.de) & Wohin heute? (entdeckung.vjbackhaus.de) inkl. aller Verbindungen ergänzt; Idee Nr. 1 erfolgreich in Live-App überführt"
 }
