@@ -266,7 +266,6 @@
       .map(
         (isl) => `
       <button type="button" class="island-chip" data-jump-island="${isl.id}" style="--chip-color:${isl.color}" title="Zu „${escapeHtml(isl.title)}“ springen">
-        <span class="island-chip-dot"></span>
         <span>${escapeHtml(isl.icon)} ${escapeHtml(isl.shortTitle || isl.title.split('·')[0].trim())}</span>
       </button>`
       )

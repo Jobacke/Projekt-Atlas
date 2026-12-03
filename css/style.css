@@ -321,18 +321,19 @@ button, input, select, textarea {
 /* Filter Strip */
 .topbar-filters {
   justify-content: space-between;
-  gap: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  overflow: visible;
   padding-bottom: 2px;
 }
-.topbar-filters::-webkit-scrollbar { display: none; }
 
 .filter-group, .island-jumps {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
 }
 
 .pill {
@@ -376,13 +377,13 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid color-mix(in srgb, var(--chip-color, var(--accent-cyan)) 35%, rgba(255, 255, 255, 0.08));
+  background: color-mix(in srgb, var(--chip-color, var(--accent-cyan)) 8%, rgba(255, 255, 255, 0.02));
   color: var(--text-secondary);
-  padding: 3px 7px;
+  padding: 3px 8px;
   border-radius: 8px;
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.71rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
@@ -1464,6 +1465,18 @@ button, input, select, textarea {
   .topbar-main {
     flex-wrap: wrap;
     gap: 8px;
+  }
+  .topbar-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .topbar-filters::-webkit-scrollbar { display: none; }
+  .filter-group, .island-jumps {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
   }
   .search-box {
     order: 3;
