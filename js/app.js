@@ -238,7 +238,7 @@
       }
     }
 
-    if (curSchema < 5) {
+    if (curSchema < 6) {
       ['app-dashboard', 'stadionuhr-mac', 'projekt-atlas'].forEach((id) => {
         const defNode = defaults.nodes.find((n) => n.id === id);
         const curNode = parsed.nodes.find((n) => n.id === id);

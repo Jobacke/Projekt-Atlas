@@ -1,6 +1,6 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Echtzeit-2-Wege-Sync (localhost:47821) zwischen App-Dashboard v3.2.3 und Stadionuhr.app v1.1.0 im Atlas aktualisiert"
+  "notes": "Stadionuhr v1.2.0 (Braun Studio-Design: Uhr Rot, Sekunden Grün, Stoppuhr Alu-Silber hell) & App-Dashboard v3.2.4 im Atlas dokumentiert"
 }

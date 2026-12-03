@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.8';
-window.ATLAS_SCHEMA = 5;
+window.ATLAS_VERSION = '1.0.9';
+window.ATLAS_SCHEMA = 6;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -236,7 +236,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.3 · board.vjbackhaus.de',
+      techId: 'v3.2.4 · board.vjbackhaus.de',
       shortcuts: [],
       notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer Stadionuhr: startet am Mac (Safari/Board.app) direkt die native Stadionuhr.app (stadionuhr://) inkl. Echtzeit-2-Wege-Sync über localhost:47821, in Comet Document-PiP + 1-Klick-Mac-App-Übergabe und am iPhone Canvas-PiP.'
     },
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.8 · Whiteboard PWA',
+      techId: 'v1.0.9 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -612,9 +612,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: 'Per Pop-out im Board (stadionuhr://), Menüleiste oder Spotlight',
       url: 'stadionuhr://open',
       repo: 'scratch/stadionuhr-mac',
-      techId: 'v1.1.0 · ~/Applications/Stadionuhr.app',
+      techId: 'v1.2.0 · ~/Applications/Stadionuhr.app',
       shortcuts: [],
-      notes: 'Swift/AppKit-NSPanel ohne Fokus-Klau: frei verschieb- & skalierbar, 1-Klick-Umschalter Kompakt ↔ Große Ziffern (Beide / Uhr / Stoppuhr), Start/Stop/Runde/Reset, kopierbares Rundenprotokoll, Deckkraft-Stufen, Pin-Schalter, Menüleisten-Timer & lokaler 2-Wege-Sync (localhost:47821) mit dem Board.'
+      notes: 'Swift/AppKit-NSPanel im Braun-/Dieter-Rams-Studio-Design (warmes Papierweiß, rote Uhrzeit, grüne Sekunden, laufende Stoppuhr in hellem Alu-Silber): frei verschieb- & skalierbar, 1-Klick-Umschalter Kompakt ↔ Große Ziffern (Beide / Uhr / Stoppuhr), Rundenprotokoll, Deckkraft, Pin, Menüleisten-Timer & 2-Wege-Sync (localhost:47821).'
     },
 
     /* ===================== INSEL 6: IDEEN-WERKSTATT (4 NÄCHSTE PROJEKTE) ===================== */
