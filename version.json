@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "date": "2026-12-03",
   "name": "Projekt-Atlas",
-  "notes": "Freizeit-Board (freizeit.vjbackhaus.de) & Wohin heute? (entdeckung.vjbackhaus.de) inkl. aller Verbindungen ergänzt; Idee Nr. 1 erfolgreich in Live-App überführt"
+  "notes": "App-Dashboard v3.2.0 im Atlas aktualisiert: Schwebende Stadionuhr (Document-PiP für Comet/Chrome + Canvas-Video-PiP für Safari/iPhone, Kompakt ↔ Große Ziffern & Fokus-Modi) dokumentiert"
 }

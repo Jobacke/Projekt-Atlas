@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.5';
-window.ATLAS_SCHEMA = 2;
+window.ATLAS_VERSION = '1.0.6';
+window.ATLAS_SCHEMA = 3;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -232,13 +232,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 1172,
       y: 210,
-      summary: 'Deine zentrale Startseite für Mac & iPhone: alle Web-Apps, Kurznotiz, Stoppuhr, Uhrzeit & Live-Lage-Kachel.',
+      summary: 'Deine zentrale Startseite für Mac & iPhone: alle Web-Apps, Kurznotiz, Chronograph-Stoppuhr, schwebende Stadionuhr (PiP) & Live-Lage-Kachel.',
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.1.5 · board.vjbackhaus.de',
+      techId: 'v3.2.0 · board.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board im Header, Dock & Footer.'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer, schwebender Stadionuhr (Document-PiP in Comet/Chrome, Live-Canvas-Video-PiP in Safari/iPhone) mit Umschalter Kompakt ↔ Große Ziffern und Fokus-Modi (Beide / Nur Uhr / Nur Stoppuhr).'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.5 · Whiteboard PWA',
+      techId: 'v1.0.6 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },

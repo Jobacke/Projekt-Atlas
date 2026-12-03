@@ -200,6 +200,18 @@
       });
     }
 
+    if (curSchema < 3) {
+      const defBoard = defaults.nodes.find((n) => n.id === 'app-dashboard');
+      const boardNode = parsed.nodes.find((n) => n.id === 'app-dashboard');
+      if (boardNode && defBoard) {
+        boardNode.summary = defBoard.summary;
+        boardNode.techId = defBoard.techId;
+        boardNode.notes = defBoard.notes;
+      }
+      const atlasNode = parsed.nodes.find((n) => n.id === 'projekt-atlas');
+      if (atlasNode) atlasNode.techId = 'v1.0.6 · Whiteboard PWA';
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {
