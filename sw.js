@@ -1,4 +1,4 @@
-const CACHE_NAME = 'projekt-atlas-v1.0.15';
+const CACHE_NAME = 'projekt-atlas-v1.0.16';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,11 @@ const ASSETS = [
   './js/app.js',
   './manifest.webmanifest',
   './version.json',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './praesentation/',
+  './praesentation/index.html',
+  './praesentation/style.css',
+  './praesentation/deck.js'
 ];
 
 self.addEventListener('install', (event) => {

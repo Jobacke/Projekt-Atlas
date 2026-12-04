@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KI-Ökosystem im Alltag · Projekt-Atlas Keynote</title>
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=2" />
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="deck-shell">
+    <!-- Top Presenter HUD -->
+    <header class="deck-topbar">
+      <div class="topbar-brand">
+        <span class="topbar-dot"></span>
+        <span>Projekt-Atlas · KI-Keynote</span>
+        <span class="version-pill" id="deckVersion">v1.0.0</span>
+      </div>
+      <div class="topbar-controls">
+        <button type="button" class="timer-pill" id="timerBtn" title="Presenter-Timer starten/pausieren (T) · Doppelklick = Reset">
+          <span class="timer-dot"></span>
+          <span id="timerDisplay">00:00 / 11:00</span>
+        </button>
+        <button type="button" class="hud-btn" id="notesToggleBtn" title="Sprechernotizen ein-/ausblenden (N)">📝 Notizen (N)</button>
+        <button type="button" class="hud-btn" id="overviewToggleBtn" title="Folienübersicht (G)">⊞ Übersicht (G)</button>
+        <button type="button" class="hud-btn" id="fullscreenBtn" title="Vollbild (F)">⛶ Vollbild</button>
+        <a href="../" target="_blank" rel="noopener" class="hud-btn" title="Live Projekt-Atlas öffnen">🗺️ Atlas ↗</a>
+      </div>
+    </header>
+
+    <!-- Slides Stage -->
+    <main class="slides-stage" id="slidesStage">
+
+      <!-- ================================================================
+           SLIDE 1: HERO / HOOK (0:00 – 0:45)
+           ================================================================ -->
+      <section class="slide is-active" data-title="Vom Prompt zum persönlichen Betriebssystem" data-time="0:00 – 0:45 (45 Sek.)" data-notes="Einstieg direkt auf Augenhöhe mit dem KI-Experten: Kein Konzeptpapier, kein Mockup – sondern ein produktives, täglich genutztes Cross-Device-Ökosystem, das in wenigen Wochen im Human-in-the-Loop-Verfahren mit KI-Agenten entstanden ist. Alle Zahlen auf dieser Folie stammen live aus dem zugrundeliegenden Projekt-Atlas (atlas.vjbackhaus.de).">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">Live-Fallstudie · Dezember 2026</span>
+            <span class="eyebrow-time">⏱ 10–12 Min · Architektur &amp; Praxis</span>
+          </div>
+
+          <h1 class="hero-title">
+            Vom Prompt zum <span class="grad-text">persönlichen Betriebssystem</span>.
+          </h1>
+
+          <p class="slide-lead">
+            Was in wenigen Wochen mit agentischer KI tatsächlich produktiv entsteht: ein vernetztes Ökosystem aus <strong>Web-PWAs</strong>, <strong>nativen macOS-Apps &amp; Daemons</strong>, <strong>44 Apple-Kurzbefehlen</strong>, <strong>Bluetooth/NFC-Hardware</strong> und <strong>angewandter KI</strong> – dokumentiert im eigenen <em>Projekt-Atlas</em>.
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card card-hi">
+              <span class="kpi-num grad-text" id="kpiDomains">13</span>
+              <span class="kpi-label">Live-Domains &amp; PWAs</span>
+              <span class="kpi-sub">*.vjbackhaus.de · Zero-Backend</span>
+            </div>
+            <div class="kpi-card card-violet">
+              <span class="kpi-num" style="color:#c4b5fd" id="kpiMac">8</span>
+              <span class="kpi-label">Mac-Daemons &amp; Apps</span>
+              <span class="kpi-sub">LaunchAgents · Swift/AppKit · Bridges</span>
+            </div>
+            <div class="kpi-card card-emerald">
+              <span class="kpi-num" style="color:#6ee7b7" id="kpiShortcuts">44</span>
+              <span class="kpi-label">Apple-Kurzbefehle</span>
+              <span class="kpi-sub">Siri · CarPlay · Zeit · Ladegerät</span>
+            </div>
+            <div class="kpi-card card-crimson">
+              <span class="kpi-num" style="color:#fda4af" id="kpiFlows">26</span>
+              <span class="kpi-label">Vernetzte Datenflüsse</span>
+              <span class="kpi-sub">13 vollautomatisch · 2 Hardware-Links</span>
+            </div>
+          </div>
+
+          <div class="insight-bar">
+            <span class="insight-icon">⚡</span>
+            <span><strong>Kernaussage heute:</strong> Der eigentliche Hebel von KI liegt nicht in einem einzelnen Chatbot, sondern in der Geschwindigkeit, mit der <strong>maßgeschneiderte Software, lokale System-Brücken und Automationen</strong> zu einem stabilen System zusammenwachsen.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 2: LIVE INTERAKTIVER PROJEKT-ATLAS (0:45 – 2:00)
+           ================================================================ -->
+      <section class="slide" data-title="Das Gesamtbild: Interaktiver Projekt-Atlas" data-time="0:45 – 2:00 (1:15 Min.)" data-notes="Hier den Live-Graph kurz anklicken! Zeigen, dass der Projekt-Atlas selbst eine mit KI gebaute interaktive Whiteboard-PWA ist, die alle 32 Bausteine und 26 Verbindungen aktuell hält. Einmal kurz auf 'Gesundheit' oder 'Rettungsdienst' filtern und einen Knoten anklicken – das macht das Ökosystem für einen KI-Experten sofort greifbar.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">01 · Single Source of Truth</span>
+            <span class="eyebrow-time">Live-Daten aus atlas.vjbackhaus.de</span>
+          </div>
+          <h2 class="slide-title">32 Bausteine, 6 Inseln, <span class="grad-text">eine lebende Landkarte</span>.</h2>
+
+          <div class="atlas-filter-bar" id="atlasFilterBar"></div>
+
+          <div class="atlas-viz-wrap">
+            <div class="atlas-svg-box">
+              <svg id="atlasMiniSvg" viewBox="0 0 2960 1680" preserveAspectRatio="xMidYMid meet" aria-label="Interaktiver Systemgraph Projekt-Atlas"></svg>
+            </div>
+            <div class="atlas-inspector-card" id="atlasInspector">
+              <div>
+                <div class="card-head">
+                  <div class="card-title-group">
+                    <div class="card-icon" id="aiIcon">🗺️</div>
+                    <div>
+                      <div class="card-title" id="aiTitle">Knoten anklicken</div>
+                      <div class="kpi-sub" id="aiTech">Live-Inspektor</div>
+                    </div>
+                  </div>
+                  <span class="card-tag tag-cyan" id="aiStatus">Aktiv</span>
+                </div>
+                <p style="font-size:0.86rem;color:var(--text-2);line-height:1.5;margin-top:8px" id="aiSummary">
+                  Klicke auf einen beliebigen Baustein im Graph links oder filtere nach Themen-Insel, um Architektur, Auslöser und Datenflüsse direkt zu inspizieren.
+                </p>
+                <div style="margin-top:12px;font-family:var(--font-mono);font-size:0.74rem;color:#7dd3fc" id="aiTrigger"></div>
+                <div style="margin-top:10px;font-size:0.79rem;color:var(--text-3);line-height:1.45" id="aiNotes"></div>
+              </div>
+              <div class="demo-row">
+                <a href="https://atlas.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn" id="aiLinkBtn">🗺️ Live im Projekt-Atlas öffnen ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 3: 4-SCHICHTEN-ARCHITEKTUR FÜR KI-EXPERTEN (2:00 – 3:30)
+           ================================================================ -->
+      <section class="slide" data-title="Die 4-Schichten-Architektur (Local-First + AI)" data-time="2:00 – 3:30 (1:30 Min.)" data-notes="Das ist die Lieblingsfolie für jeden KI-Experten: Warum funktioniert das im Alltag so stabil? Weil wir deterministische Runtime-Schichten sauber von generativer KI trennen. 0 € Hosting-Kosten über GitHub Pages, lokale Mac-Daemons für Hardware/Auth/Hintergrund-Sync, Apple Shortcuts als OS-Event-Bus und gezielte KI-Modelle dort, wo Sprache oder klinisches Reasoning gefragt ist.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">02 · Systemarchitektur</span>
+            <span class="eyebrow-time">Zero-Backend · Local-First · Hybrid AI</span>
+          </div>
+          <h2 class="slide-title">Bewusste Trennung: <span class="grad-text">KI baut &amp; assistiert, Determinismus läuft</span>.</h2>
+
+          <div class="arch-stack">
+            <div class="arch-layer card-crimson">
+              <div class="arch-layer-label">
+                <span class="arch-layer-num" style="color:#fda4af">Layer 4 · Applied AI &amp; Voice</span>
+                <span class="arch-layer-name">KI im Betrieb &amp; Bau</span>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">🎤 Groq Whisper Large v3 (RTW-Diktat)</span>
+                <span class="arch-pill">🚑 Fallsimulator (ÄLRD Bayern)</span>
+                <span class="arch-pill">🎙️ Siri ↔ Claude RD-Wissen</span>
+                <span class="arch-pill">🚴 KI-Trainings-Coaching</span>
+                <span class="arch-pill">🤖 Antigravity Agentic Coding</span>
+              </div>
+              <div class="arch-metric">On-Demand<br/>kein Halluzinations-Risiko</div>
+            </div>
+
+            <div class="arch-layer card-hi">
+              <div class="arch-layer-label">
+                <span class="arch-layer-num" style="color:#7dd3fc">Layer 3 · Zero-Backend PWA Mesh</span>
+                <span class="arch-layer-name">13 Live-Web-Apps</span>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">GitHub Pages + Custom DNS (*.vjbackhaus.de)</span>
+                <span class="arch-pill">Service Worker Offline-Cache</span>
+                <span class="arch-pill">localStorage / JSON-Sync</span>
+                <span class="arch-pill">Split-Cockpit &amp; Deep-Links</span>
+                <span class="arch-pill">Sichtbare Version + Auto-Update</span>
+              </div>
+              <div class="arch-metric">0 € Serverkosten<br/>&lt; 20 Sek. Deploy</div>
+            </div>
+
+            <div class="arch-layer card-violet">
+              <div class="arch-layer-label">
+                <span class="arch-layer-num" style="color:#ddd6fe">Layer 2 · Local Edge &amp; Native Mac</span>
+                <span class="arch-layer-name">Daemons &amp; Swift-Apps</span>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">Aufgaben-Board.app &amp; Freizeit-Board.app</span>
+                <span class="arch-pill">Stadionuhr.app (2-Wege-Sync :47821)</span>
+                <span class="arch-pill">Morgenbriefing (:8765)</span>
+                <span class="arch-pill">CareMan- &amp; Omron-Daemons</span>
+                <span class="arch-pill">URL-Schemes (aufgabenboard:// · freizeitboard://)</span>
+              </div>
+              <div class="arch-metric">macOS LaunchAgents<br/>100 % lokal</div>
+            </div>
+
+            <div class="arch-layer card-emerald">
+              <div class="arch-layer-label">
+                <span class="arch-layer-num" style="color:#6ee7b7">Layer 1 · Physical &amp; OS Triggers</span>
+                <span class="arch-layer-name">Hardware &amp; Sensoren</span>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">🩺 Omron X7 Smart AFib (BLE)</span>
+                <span class="arch-pill">🌬️ Wahoo KICKR Headwind (BLE)</span>
+                <span class="arch-pill">📡 NFC-Sticker &amp; QR</span>
+                <span class="arch-pill">🏍️ CarPlay / RideLink</span>
+                <span class="arch-pill">📱 44 Apple-Kurzbefehle (Zeit · Akku · Siri)</span>
+              </div>
+              <div class="arch-metric">Event-driven<br/>Zero Friction</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 4: DUAL COMMAND HUB — AUFGABEN & FREIZEIT (3:30 – 4:45)
+           ================================================================ -->
+      <section class="slide" data-title="Dual Command Hub: Aufgaben & Freizeit" data-time="3:30 – 4:45 (1:15 Min.)" data-notes="Zeigen, wie konsequent UX und Systemintegration zusammen gedacht werden: Zwei klar getrennte Lebensbereiche (Aufgaben vs. Freizeit), aber 100 % konsistente Bedienung auf Mac und iPhone. Besonders cool für Technik-Fans: die schwebende Stadionuhr als Swift-App im Braun-/Dieter-Rams-Design mit 2-Wege-Sync über localhost:47821 und die nahtlose App-zu-App-Umschaltung über eigene URL-Schemes.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">03 · Multi-Surface UX</span>
+            <span class="eyebrow-time">Mac-Menüleiste · Native Apps · iPhone-PWA</span>
+          </div>
+          <h2 class="slide-title">Zwei spezialisierte <span class="grad-text">Command Hubs</span> – ein nahtloser Fluss.</h2>
+
+          <div class="grid-2">
+            <div class="card card-crimson">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">🧭</div>
+                  <div>
+                    <div class="card-title">Aufgaben-Board</div>
+                    <div class="kpi-sub">aufgaben.vjbackhaus.de · v3.2.9</div>
+                  </div>
+                </div>
+                <span class="card-tag tag-crimson">RD · Vital · Alltag</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>9 Produktiv-Apps</strong> im Bento-Grid oder direkt im integrierten <strong>Split-Cockpit</strong> ohne Tab-Chaos.</li>
+                <li><strong>Live-Lage-Kachel (:8765):</strong> lokaler Familienkalender-Server speist Tageslage &amp; Termine.</li>
+                <li><strong>Sprach-Notizfeld mit Groq Whisper:</strong> direktes RTW-taugliches Diktieren ohne Cloud-Abo.</li>
+                <li><strong>Native Mac-App</strong> (<span class="code-chip">Aufgaben-Board.app</span>) mit <span class="code-chip">aufgabenboard://</span> Deep-Link.</li>
+              </ul>
+            </div>
+
+            <div class="card card-emerald">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">🏍️</div>
+                  <div>
+                    <div class="card-title">Freizeit-Board</div>
+                    <div class="kpi-sub">freizeit.vjbackhaus.de · v1.1.3</div>
+                  </div>
+                </div>
+                <span class="card-tag tag-emerald">Ausflüge · Mopped · Sport</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>Live Ausflugs-Lage:</strong> Open-Meteo Wetter-Ampel ab Neubiberg inkl. Sonnenuntergang &amp; Wind.</li>
+                <li><strong>Ideen-Merkliste &amp; Freizeit-Apps:</strong> Wohin heute?, Moppedtagebuch, Strava Analytics &amp; Headwind.</li>
+                <li><strong>1:1 Chronograph Pro + Stadionuhr:</strong> identische Stoppuhr-Engine &amp; 2-Wege-Sync (<span class="code-chip">:47821</span>).</li>
+                <li><strong>Native Mac-App</strong> (<span class="code-chip">Freizeit-Board.app</span>) direkt neben Aufgaben in der Mac-Menüleiste (<span class="code-chip">BoardDockBar</span>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-hi" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+            <div>
+              <div class="card-title" style="font-size:0.98rem">⏱️ Schwebende Stadionuhr · Hybrid PiP + Native Swift-Bridge</div>
+              <p style="font-size:0.83rem;color:var(--text-2);margin-top:3px">
+                Läuft im Browser als Document-PiP, am iPhone als Canvas-Video-PiP und am Mac als freie Swift/AppKit-App (Always-on-Top über Vollbild) mit Live-2-Wege-Sync über <span class="code-chip">127.0.0.1:47821</span>.
+              </p>
+            </div>
+            <div class="demo-row" style="margin:0">
+              <a href="https://aufgaben.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-crimson">🧭 Aufgaben live ↗</a>
+              <a href="https://freizeit.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-emerald">🏍️ Freizeit live ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 5: DOMÄNEN-TIEFE RETTUNGSDIENST (4:45 – 6:00)
+           ================================================================ -->
+      <section class="slide" data-title="Domänen-Tiefe: Rettungsdienst & Fachwissen" data-time="4:45 – 6:00 (1:15 Min.)" data-notes="Für einen KI-Experten der wichtigste Qualitätsbeweis: Keine generische To-Do-App, sondern harte Fachdomäne Rettungsdienst (ÄLRD Bayern). Zeigen, wie vollautomatischer Dienstplan-Abruf (CareMan-Autopilot), strukturierte Wissensdatenbank mit Siri-Vorlesefunktion, tägliches Falltraining und sprachgesteuertes Klinik-Routing ineinandergreifen.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">04 · High-Stakes Fachdomäne</span>
+            <span class="eyebrow-time">Rettungsdienst · ÄLRD Bayern · Voice-First</span>
+          </div>
+          <h2 class="slide-title">Vom <span class="grad-crimson">CareMan-Autopilot</span> bis zum täglichen KI-Falltraining.</h2>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">📅</div>
+                  <div>
+                    <div class="card-title">Schichttagebuch + CareMan-Autopilot</div>
+                    <div class="kpi-sub">schicht.vjbackhaus.de · Node LaunchAgent</div>
+                  </div>
+                </div>
+                <span class="card-tag tag-emerald">Vollautomatisch</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>Hintergrund-Daemon</strong> (<span class="code-chip">careman-autopilot-daemon.mjs</span>) zieht Dienstpläne automatisch vom Mac ins Schichttagebuch.</li>
+                <li>Verknüpft mit iPhone-Kurzbefehlen: <strong>Dienst-Fokus</strong>, <strong>Schicht-Navigation</strong> &amp; Kalender-Sync.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">🚑</div>
+                  <div>
+                    <div class="card-title">Fallsimulator (ÄLRD Bayern)</div>
+                    <div class="kpi-sub">simulator.vjbackhaus.de · #/heute</div>
+                  </div>
+                </div>
+                <span class="card-tag tag-crimson">KI-Bewertung</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>„Fall des Tages“</strong> startet morgens automatisch per Apple-Automation auf dem iPhone.</li>
+                <li>Schrittweise Einsatzszenarien mit Bewertung nach <strong>ÄLRD Bayern</strong> und gezielter Lücken-Wiederholung.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">📚</div>
+                  <div>
+                    <div class="card-title">Wissen Rettungsdienst</div>
+                    <div class="kpi-sub">wissen.vjbackhaus.de · Siri &amp; Claude</div>
+                  </div>
+                </div>
+                <span class="card-tag tag-gold">Hands-Free</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Strukturierte Algorithmen, Medikamente &amp; Dosierungen – per Direkt-URL (<span class="code-chip">?q=...</span>) sofort abrufbar.</li>
+                <li>Kurzbefehl <strong>„Wissen vorlesen“</strong> liest relevante Inhalte freihändig vor.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">🏥</div>
+                  <div>
+                    <div class="card-title">ZNA-Navi &amp; Leitstellen-Index</div>
+                    <div class="kpi-sub">zna.vjbackhaus.de · v2.5.1</div>
+                  </div>
+                </div>
+                <span class="card-tag tag-cyan">Voice-Routing</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Ein Tipp oder Sprachbefehl (<strong>„ZNA Sprache“</strong>) routet per Waze/Karten direkt zur <strong>Liegendanfahrt</strong>.</li>
+                <li>Kombinierbare Filter (ZNA + JUH / Dienst) + <strong>Groq Whisper</strong> im Board für schnelles Einsatz-Diktat.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 6: HARDWARE, NFC & CLOSED-LOOP AUTOMATION (6:00 – 7:15)
+           ================================================================ -->
+      <section class="slide" data-title="Hardware, BLE, NFC & Closed-Loop Automationen" data-time="6:00 – 7:15 (1:15 Min.)" data-notes="Hier zeigen, dass das Ökosystem nicht im Browser endet, sondern echte physische Geräte anbindet: Omron Bluetooth-Blutdruckmessgerät ohne Hersteller-Cloud-Zwang, Wahoo KICKR Headwind BLE-Lüftersteuerung direkt aus der Web-App, CarPlay/RideLink auf dem Motorrad und physische NFC-Sticker als Brücke in die echte Welt.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">05 · Physical Computing &amp; Automation</span>
+            <span class="eyebrow-time">Bluetooth LE · NFC · CarPlay · LaunchAgents</span>
+          </div>
+          <h2 class="slide-title">Wenn Software die <span class="grad-text">physische Welt</span> automatisch koppelt.</h2>
+
+          <div class="grid-3">
+            <div class="card card-emerald">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">🩺</div>
+                  <div class="card-title">Gesundheit Closed-Loop</div>
+                </div>
+                <span class="card-tag tag-emerald">BLE + Python</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>Omron X7 Smart AFib</strong> funkt Blutdruck &amp; Puls per BLE an die Mac-<strong>Omron-Brücke</strong> (KeepAlive Daemon).</li>
+                <li><strong>9 iPhone-Kurzbefehle</strong> (Ladegerät / Uhrzeit) loggen Tabletten &amp; Health-Werte vollautomatisch.</li>
+                <li><strong>Schlafanalyse-Mail:</strong> Python-Agent versendet 5× täglich Auswertungen direkt ins Postfach.</li>
+              </ul>
+              <div class="flow-row">
+                <span class="flow-step">Omron BLE</span><span class="flow-arrow">→</span>
+                <span class="flow-step">Mac-Daemon</span><span class="flow-arrow">→</span>
+                <span class="flow-step">cockpit.vjbackhaus.de</span>
+              </div>
+            </div>
+
+            <div class="card card-gold">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">🏍️</div>
+                  <div class="card-title">Mopped &amp; Indoor-Sport</div>
+                </div>
+                <span class="card-tag tag-gold">CarPlay + BLE</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>CarPlay-Trigger:</strong> Aktiviert Motorrad-Fokus, Helm-Audio und synct <strong>RideLink</strong> automatisch ins <span class="code-chip">Moppedtagebuch</span>.</li>
+                <li><strong>Strava Analytics &amp; Headwind:</strong> KI-Trainingsanalyse + direkte <strong>Bluetooth-Steuerung</strong> des Wahoo KICKR Headwind Lüfters.</li>
+                <li><strong>Zwift-Fokus</strong> schaltet automatisch auf ungestörtes Indoor-Training um.</li>
+              </ul>
+              <div class="flow-row">
+                <span class="flow-step">CarPlay/BLE</span><span class="flow-arrow">→</span>
+                <span class="flow-step">Kurzbefehl</span><span class="flow-arrow">→</span>
+                <span class="flow-step">tagebuch / analytics</span>
+              </div>
+            </div>
+
+            <div class="card card-hi">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <div class="card-icon">📡</div>
+                  <div class="card-title">NFC-Sticker &amp; Morgenbriefing</div>
+                </div>
+                <span class="card-tag tag-cyan">Tap-to-Action</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>NFC- &amp; QR-Visitenkarte</strong> (<span class="code-chip">sticker.vjbackhaus.de</span>): Smartphone dranhalten → schlanke PWA ohne App-Zwang.</li>
+                <li><strong>Morgenbriefing (05:30 Uhr):</strong> Automatischer Tages- &amp; Familienbericht + lokaler Lage-Server (<span class="code-chip">:8765</span>).</li>
+                <li><strong>Nächste Stufe:</strong> Dieselben NFC-Sticker koppeln bald Keller- &amp; Werkstattboxen ans Werkstatt-Radar.</li>
+              </ul>
+              <div class="flow-row">
+                <span class="flow-step">NFC Tap / 05:30</span><span class="flow-arrow">→</span>
+                <span class="flow-step">PWA / Siri</span><span class="flow-arrow">→</span>
+                <span class="flow-step">Sofort-Aktion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 7: 44 APPLE-KURZBEFEHLE ALS OS-ORCHESTRIERUNG (7:15 – 8:15)
+           ================================================================ -->
+      <section class="slide" data-title="44 Apple-Kurzbefehle als Voice- & Trigger-API" data-time="7:15 – 8:15 (1:00 Min.)" data-notes="Interaktiv auf 2–3 Cluster klicken! Das Spannende für einen KI-Experten: Statt komplexe native iOS-Apps mit Push-Servern zu bauen, übernehmen 44 Apple-Kurzbefehle die Rolle einer sicheren, tief ins iOS integrierten Orchestrierungsschicht (Siri, Aktionstaste, CarPlay, Ladegerät, Zeitpläne) – direkt verdrahtet mit den Web-Apps über URL-Parameter.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">06 · OS-Orchestrierung</span>
+            <span class="eyebrow-time">Interaktiver Explorer · Alle 44 Live-Kurzbefehle</span>
+          </div>
+          <h2 class="slide-title">Apple-Kurzbefehle als <span class="grad-text">kostenlose Voice- &amp; Event-API</span>.</h2>
+
+          <div class="shortcut-tabs" id="shortcutTabs"></div>
+
+          <div class="card card-hi" style="display:flex;flex-direction:column;gap:14px">
+            <div class="card-head" style="margin:0">
+              <div class="card-title-group">
+                <div class="card-icon" id="scIcon">🚨</div>
+                <div>
+                  <div class="card-title" id="scTitle">Kurzbefehle</div>
+                  <div class="kpi-sub" id="scTrigger">Trigger</div>
+                </div>
+              </div>
+              <span class="card-tag tag-emerald" id="scCount">12 Kurzbefehle</span>
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-2)" id="scSummary"></p>
+            <div class="shortcut-grid" id="scGrid"></div>
+          </div>
+
+          <div class="insight-bar">
+            <span class="insight-icon">🎯</span>
+            <span><strong>Architektur-Muster:</strong> Jede Web-App bietet sprechende Deep-Links (z. B. <span class="code-chip">?aktion=aufnahme</span>, <span class="code-chip">?abruf=1</span>, <span class="code-chip">?headwind=1</span>, <span class="code-chip">#/heute</span>). Siri &amp; Kurzbefehle werden dadurch zum universellen Fernbedienungs-Layer ohne App-Store-Hürde.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 8: CASE STUDY "WOHIN HEUTE?" — HUMAN-IN-THE-LOOP (8:15 – 9:15)
+           ================================================================ -->
+      <section class="slide" data-title="Case Study „Wohin heute?“: Human-in-the-Loop" data-time="8:15 – 9:15 (1:00 Min.)" data-notes="Diese Geschichte lieben KI-Experten, weil sie ehrlich und konkret zeigt, warum der Mensch im Loop entscheidend ist: Erst gestern Abend war 'Wohin heute?' noch Idee Nr. 1 in der Ideen-Werkstatt. Nach dem ersten KI-Wurf schlug die App bei '1 Stunde zu Fuß' das Sudelfeld in 53 km Entfernung vor! Statt KI blind zu vertrauen, haben wir harte deterministische Hin-/Rückweg-Physik (2,2 km Luftlinie für 1 h zu Fuß) + Nominatim/Wikipedia/Overpass-Geo-APIs eingebaut. Ergebnis: v1.1.4 live in wenigen Stunden.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">07 · Deep Dive · Von Idee #1 zur Live-App</span>
+            <span class="eyebrow-time">entdeckung.vjbackhaus.de · v1.1.4</span>
+          </div>
+          <h2 class="slide-title">Case Study <span class="grad-text">„Wohin heute?“</span>: Geschwindigkeit × Fachkritik.</h2>
+
+          <div class="grid-asymmetric">
+            <div class="card card-emerald" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+              <div>
+                <div class="card-head">
+                  <div class="card-title-group">
+                    <div class="card-icon">🎡</div>
+                    <div>
+                      <div class="card-title">Spontan-Ausflugs-App &amp; Entdecker-Karte</div>
+                      <div class="kpi-sub">React · Vite · TypeScript · Leaflet · Open-Meteo</div>
+                    </div>
+                  </div>
+                  <span class="card-tag tag-emerald">In Stunden gebaut</span>
+                </div>
+                <ul class="bullet-list">
+                  <li><strong>Live-Kontext:</strong> Open-Meteo Wetter + Regenrisiko + Sonnenuntergang ab Neubiberg steuern automatisch Indoor-/Outdoor-Empfehlungen.</li>
+                  <li><strong>3 offene Geo-Quellen live kombiniert:</strong> Nominatim (Bounded Viewbox) + Wikipedia Geosearch + Overpass POI-Abfrage.</li>
+                  <li><strong>Gamification &amp; UX:</strong> Animiertes Glücksrad, „Nebel des Krieges“-Karte zum Freirubbeln, Tipp-Stepper/Swipe, 3-fach Sortierung &amp; Direktstart in Apple/Google Maps.</li>
+                </ul>
+              </div>
+              <div class="demo-row">
+                <a href="https://entdeckung.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-emerald">🎡 Wohin heute? live testen ↗</a>
+              </div>
+            </div>
+
+            <div class="card card-crimson" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+              <div>
+                <div class="card-head">
+                  <div class="card-title-group">
+                    <div class="card-icon">🧪</div>
+                    <div class="card-title">Real-World Learning: Human-in-the-Loop</div>
+                  </div>
+                  <span class="card-tag tag-crimson">Praxis-Beispiel</span>
+                </div>
+                <ul class="bullet-list">
+                  <li><strong>Problem im 1. KI-Test:</strong> Filter <em>„Zu Fuß · 1 Stunde“</em> schlug das <strong>Sudelfeld (53 km)</strong> vor – weil ein unbegrenzter Fallback griff.</li>
+                  <li><strong>Engineering-Fix:</strong> Harte deterministische Hin-/Rückweg-Physik (<span class="code-chip">hardMaxKm = 2.2 km</span> für 1 h zu Fuß) + Race-Condition-Guard (<span class="code-chip">searchSeqRef</span>).</li>
+                  <li><strong>Ergebnis:</strong> Realistische Ziele im echten Radius – sofort verifiziert im automatisierten Browser-Test und in unter 10 Minuten live auf dem iPhone.</li>
+                </ul>
+              </div>
+              <div class="kpi-sub" style="padding-top:8px;border-top:1px solid var(--border);color:#fda4af">
+                Fazit: KI liefert 10× Speed · Domänen-Constraints liefern 100 % Verlässlichkeit.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 9: 5 ENGINEERING-PRINZIPIEN FÜR KI-CO-CREATION (9:15 – 10:15)
+           ================================================================ -->
+      <section class="slide" data-title="5 Prinzipien für produktive KI-Entwicklung" data-time="9:15 – 10:15 (1:00 Min.)" data-notes="Die Synthese für das Fachgespräch mit dem KI-Experten: Was unterscheidet nachhaltige KI-gestützte Produktentwicklung von Wegwerf-Prototypen? Diese 5 konkreten Arbeitsregeln laufen bei uns fest im Agenten-Setup mit – inklusive automatischer Versionierung, Cache-Invalidierung und Live-Dokumentation im Projekt-Atlas.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">08 · Methodik &amp; Engineering-Disziplin</span>
+            <span class="eyebrow-time">Vom Vibe-Coding zum verlässlichen System</span>
+          </div>
+          <h2 class="slide-title">5 Prinzipien, die aus <span class="grad-text">KI-Prototypen Alltagssysteme</span> machen.</h2>
+
+          <div class="grid-5">
+            <div class="principle-card card-hi">
+              <span class="principle-num">01 · ARCHITEKTUR</span>
+              <div class="principle-title">KI baut, Determinismus läuft</div>
+              <p class="principle-desc">Agenten schreiben Code, UI &amp; Daemons. Kritische Berechnungen, Syncs &amp; Filter laufen deterministisch – null Drift im Betrieb.</p>
+            </div>
+            <div class="principle-card card-emerald">
+              <span class="principle-num" style="color:#6ee7b7">02 · INFRASTRUKTUR</span>
+              <div class="principle-title">Zero-Backend &amp; Local-First</div>
+              <p class="principle-desc">Statische PWAs auf GitHub Pages plus lokale Mac-Bridges bedeuten 0 € Betriebskosten, volle Privatsphäre und keinen Cloud-Lock-in.</p>
+            </div>
+            <div class="principle-card card-gold">
+              <span class="principle-num" style="color:#fde68a">03 · GOVERNANCE</span>
+              <div class="principle-title">Pflicht-Regeln für den Agenten</div>
+              <p class="principle-desc">Feste Agenten-Rules erzwingen bei jeder Änderung: sichtbare Versionsnummer, SW-Cache-Bump, Syntax/UI-Check &amp; sofortigen Auto-Push.</p>
+            </div>
+            <div class="principle-card card-violet">
+              <span class="principle-num" style="color:#ddd6fe">04 · KONTEXT</span>
+              <div class="principle-title">Lebende Landkarte statt Wiki-Friedhof</div>
+              <p class="principle-desc">Der Projekt-Atlas wächst mit jedem Release (aktuell Schema 12) und verhindert Wildwuchs über 32 Bausteine hinweg.</p>
+            </div>
+            <div class="principle-card card-crimson">
+              <span class="principle-num" style="color:#fda4af">05 · ITERATION</span>
+              <div class="principle-title">Mensch prüft im echten Einsatz</div>
+              <p class="principle-desc">Screenshot vom iPhone oder Mac-Menüleiste → präzises Feedback → verifizierter Fix in Minuten. Qualität entsteht im echten Alltag.</p>
+            </div>
+          </div>
+
+          <div class="insight-bar">
+            <span class="insight-icon">🧠</span>
+            <span><strong>Der eigentliche Paradigmenwechsel:</strong> Software wird nicht mehr nur für Millionen-Zielgruppen wirtschaftlich – mit agentischer KI lohnt sich <strong>maßgeschneiderte „Software of One“</strong> für exakt die eigenen Abläufe, Geräte und Fachprozesse.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 10: ROADMAP & LIVE-DEMO / Q&A (10:15 – 11:15)
+           ================================================================ -->
+      <section class="slide" data-title="Ausblick, Ideen-Werkstatt & Live-Demo" data-time="10:15 – 11:15 (1:00 Min.)" data-notes="Perfekte Überleitung ins Fachgespräch: Kurz die 4 nächsten Projekte aus der Ideen-Werkstatt zeigen (besonders spannend: Werkstatt-Radar gekoppelt mit den physischen NFC-Stickern!) und dem KI-Experten anbieten, direkt per Klick in jede beliebige Live-App oder den Projekt-Atlas einzusteigen.">
+        <div class="slide-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">09 · Roadmap &amp; Live-Session</span>
+            <span class="eyebrow-time">Ideen-Werkstatt · Direktzugriff auf alle Live-Apps</span>
+          </div>
+          <h2 class="slide-title">Was als Nächstes kommt – &amp; <span class="grad-text">worin wir jetzt live klicken</span>.</h2>
+
+          <div class="grid-4" id="ideasGrid"></div>
+
+          <div class="card card-hi">
+            <div class="card-head" style="margin-bottom:12px">
+              <div class="card-title-group">
+                <div class="card-icon">🚀</div>
+                <div>
+                  <div class="card-title">Live-Demo-Startrampe (Produktiv-Systeme)</div>
+                  <div class="kpi-sub">Jeder Button öffnet die echte Live-Anwendung im Browser</div>
+                </div>
+              </div>
+              <span class="card-tag tag-emerald">Alle Online</span>
+            </div>
+            <div class="demo-row">
+              <a href="https://atlas.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn">🗺️ Projekt-Atlas</a>
+              <a href="https://aufgaben.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-crimson">🧭 Aufgaben-Board</a>
+              <a href="https://freizeit.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-emerald">🏍️ Freizeit-Board</a>
+              <a href="https://entdeckung.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-emerald">🎡 Wohin heute?</a>
+              <a href="https://cockpit.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn">❤️ Gesundheitscockpit</a>
+              <a href="https://simulator.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn demo-btn-crimson">🚑 Fallsimulator</a>
+              <a href="https://sticker.vjbackhaus.de/" target="_blank" rel="noopener" class="demo-btn">📡 NFC-Sticker</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Speaker Notes Drawer -->
+    <aside class="notes-drawer" id="notesDrawer" hidden aria-label="Sprechernotizen">
+      <div class="notes-head">
+        <span id="notesMeta">📝 Sprechernotizen · Folie 1</span>
+        <button type="button" class="hud-btn" id="notesCloseBtn">✕ Schließen</button>
+      </div>
+      <div class="notes-body" id="notesBody"></div>
+    </aside>
+
+    <!-- Slide Overview Modal -->
+    <div class="overview-modal" id="overviewModal" hidden role="dialog" aria-label="Folienübersicht">
+      <div class="overview-head">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.5rem">Folienübersicht · 10–12 Min Fahrplan</h2>
+          <p style="font-size:0.84rem;color:var(--text-2);margin-top:2px">Klicke auf eine Folie zum direkten Springen · Taste <span class="code-chip">Esc</span> zum Schließen</p>
+        </div>
+        <button type="button" class="hud-btn" id="overviewCloseBtn">✕ Schließen</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <!-- Bottom HUD -->
+    <footer class="deck-footer">
+      <div class="footer-meta">
+        <span>Projekt-Atlas Keynote · <strong>v1.0.0</strong></span>
+        <span class="hide-sm">·</span>
+        <span class="hide-sm" id="footerTiming">0:00 – 0:45 (45 Sek.)</span>
+        <span class="hide-sm">·</span>
+        <span class="hide-sm">← → · N Notizen · G Übersicht · T Timer · F Vollbild</span>
+      </div>
+
+      <div class="slide-dots" id="slideDots" aria-label="Folien-Navigation"></div>
+
+      <div class="nav-controls">
+        <button type="button" class="nav-btn" id="prevBtn">← Zurück</button>
+        <span class="slide-counter" id="slideCounter">1 / 10</span>
+        <button type="button" class="nav-btn" id="nextBtn">Weiter →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Projekt-Atlas Data Source -->
+  <script src="../js/data.js?v=115"></script>
+  <script src="./deck.js?v=2"></script>
+</body>
+</html>
