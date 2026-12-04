@@ -3,7 +3,7 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.17';
+window.ATLAS_VERSION = '1.0.18';
 window.ATLAS_SCHEMA = 12;
 
 window.ATLAS_DEFAULT_DATA = {
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.17 · Whiteboard PWA',
+      techId: 'v1.0.18 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },

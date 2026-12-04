@@ -1,6 +1,6 @@
 {
-  "version": "1.0.17",
+  "version": "1.0.18",
   "date": "2026-12-04",
   "name": "Projekt-Atlas",
-  "notes": "Keynote v1.1.0: 2-Fenster-Referentenmodus (🎙️ Referent) für Microsoft Teams mit synchronisierten privaten Sprechernotizen & Timer"
+  "notes": "Keynote v1.1.1: Clean-Stage-Modus blendet die obere Menüleiste beim Start von „Referent“ (oder per Taste H) im geteilten Fenster komplett aus"
 }

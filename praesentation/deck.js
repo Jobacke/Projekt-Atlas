@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const DECK_VERSION = '1.1.0';
+  const DECK_VERSION = '1.1.1';
   const TARGET_SECONDS = 11 * 60; // 11:00 Min sweet spot (10–12 min window)
   const SYNC_KEY = 'atlas_keynote_sync_v1';
   const isPresenter = new URLSearchParams(window.location.search).get('presenter') === '1';
@@ -35,6 +35,7 @@
   const overviewCloseBtn = document.getElementById('overviewCloseBtn');
   const fullscreenBtn = document.getElementById('fullscreenBtn');
   const presenterBtn = document.getElementById('presenterBtn');
+  const hideHudBtn = document.getElementById('hideHudBtn');
 
   const timerBtn = document.getElementById('timerBtn');
   const timerDisplay = document.getElementById('timerDisplay');
@@ -78,6 +79,7 @@
         <div style="display:flex;gap:8px">
           <button type="button" class="hud-btn" id="pcTimerToggle">▶ Start</button>
           <button type="button" class="hud-btn" id="pcTimerReset">↺ Reset</button>
+          <button type="button" class="hud-btn" id="pcToggleHud" title="Obere Menüleiste im geteilten Fenster ein-/ausblenden">👁️ Leiste</button>
         </div>
       </div>
       <div class="pc-slide-card">
@@ -146,6 +148,9 @@
       pcRunning = false;
       pcSec = 0;
       renderPcTimer();
+    };
+    document.getElementById('pcToggleHud').onclick = () => {
+      broadcastState({ type: 'toggleHud' });
     };
 
     document.addEventListener('keydown', (e) => {
@@ -592,9 +597,16 @@
   overviewToggleBtn.onclick = () => toggleOverview();
   overviewCloseBtn.onclick = () => toggleOverview(false);
   fullscreenBtn.onclick = () => toggleFullscreen();
+  function toggleCleanStage(force) {
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('is-clean-stage');
+    document.body.classList.toggle('is-clean-stage', next);
+  }
+
+  if (hideHudBtn) hideHudBtn.onclick = () => toggleCleanStage(true);
   if (presenterBtn) {
     presenterBtn.onclick = () => {
       toggleNotes(false); // keep shared main window clean
+      toggleCleanStage(true); // auto-hide top menu bar in shared Teams window!
       window.open(
         `./index.html?presenter=1#slide-${current + 1}`,
         'atlas_keynote_presenter',
@@ -603,8 +615,11 @@
     };
   }
   const handleExternalSync = (msg) => {
-    if (msg && msg.type === 'slide' && typeof msg.index === 'number' && msg.index !== current) {
+    if (!msg) return;
+    if (msg.type === 'slide' && typeof msg.index === 'number' && msg.index !== current) {
       goTo(msg.index, false);
+    } else if (msg.type === 'toggleHud') {
+      toggleCleanStage();
     }
   };
   if (channel) channel.onmessage = (e) => handleExternalSync(e.data);
@@ -633,6 +648,8 @@
       toggleOverview();
     } else if (e.key.toLowerCase() === 't') {
       toggleTimer();
+    } else if (e.key.toLowerCase() === 'h') {
+      toggleCleanStage();
     } else if (e.key.toLowerCase() === 'f') {
       toggleFullscreen();
     } else if (e.key === 'Escape') {
