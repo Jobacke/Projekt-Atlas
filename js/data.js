@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.14';
-window.ATLAS_SCHEMA = 11;
+window.ATLAS_VERSION = '1.0.15';
+window.ATLAS_SCHEMA = 12;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -234,11 +234,11 @@ window.ATLAS_DEFAULT_DATA = {
       y: 210,
       summary: 'Deine zentrale Startseite für Mac & iPhone: alle Web-Apps, Kurznotiz, Chronograph-Stoppuhr, schwebende Stadionuhr & Live-Lage-Kachel.',
       trigger: '',
-      url: 'https://board.vjbackhaus.de/',
-      repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.8 · board.vjbackhaus.de',
+      url: 'https://aufgaben.vjbackhaus.de/',
+      repo: 'Jobacke/Aufgaben-Dashboard',
+      techId: 'v3.2.9 · aufgaben.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Freizeit-Wechsler öffnet auf dem Mac direkt Freizeit-Board.app (freizeitboard://), aufgeräumte 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr sowie schwebende Stadionuhr (2-Wege-Sync :47821, Document-PiP & iPhone Canvas-PiP).'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems mit eigener nativer macOS-App (~/Applications/Aufgaben-Board.app + aufgabenboard://). Nahtloser App-Wechsel zu Freizeit-Board.app (freizeitboard://), aufgeräumte 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr & schwebende Stadionuhr (2-Wege-Sync :47821).'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.14 · Whiteboard PWA',
+      techId: 'v1.0.15 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -408,9 +408,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.1.2 · freizeit.vjbackhaus.de',
+      techId: 'v1.1.3 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), identischer 2-Zeilen-iPhone-Kopfzeile, 1:1 Chronograph Pro Stoppuhr + Stadionuhr (2-Wege-Sync :47821) & Mac-Menüleisten-Icon neben Board.'
+      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), nahtlosem App-Wechsel zu Aufgaben-Board.app (aufgabenboard://), identischer 2-Zeilen-iPhone-Kopfzeile, 1:1 Chronograph Pro Stoppuhr + Stadionuhr (2-Wege-Sync :47821) & Mac-Menüleisten-Icon neben Aufgaben.'
     },
     {
       id: 'entdeckungen',
@@ -557,13 +557,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'auto',
       x: 1183,
       y: 882,
-      summary: 'Eigene Mac-Menüleisten-Icons für Dock, Board & Freizeit-Board direkt neben dem Kameraausschnitt (sowie auf externen Monitoren).',
+      summary: 'Eigene Mac-Menüleisten-Icons für Dock, Aufgaben-Board & Freizeit-Board direkt neben dem Kameraausschnitt (sowie auf externen Monitoren).',
       trigger: 'Automatisch beim Mac-Login (RunAtLoad)',
       url: '',
       repo: 'scratch/board-dock-bar',
-      techId: 'v1.2.0 · boarddockbar + dualdock',
+      techId: 'v1.2.1 · boarddockbar + dualdock',
       shortcuts: [],
-      notes: 'LaunchAgents: de.vjbackhaus.boarddockbar (v1.2.0: Dock links, Board + Freizeit rechts) und com.johannes.dualdock.'
+      notes: 'LaunchAgents: de.vjbackhaus.boarddockbar (v1.2.1: Dock links, Aufgaben-Board.app + Freizeit-Board.app rechts) und com.johannes.dualdock.'
     },
     {
       id: 'unified-remote',
