@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const DECK_VERSION = '1.1.1';
+  const DECK_VERSION = '1.1.2';
   const TARGET_SECONDS = 11 * 60; // 11:00 Min sweet spot (10–12 min window)
   const SYNC_KEY = 'atlas_keynote_sync_v1';
   const isPresenter = new URLSearchParams(window.location.search).get('presenter') === '1';

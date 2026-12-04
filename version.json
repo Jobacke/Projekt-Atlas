@@ -1,6 +1,6 @@
 {
-  "version": "1.0.18",
+  "version": "1.0.19",
   "date": "2026-12-04",
   "name": "Projekt-Atlas",
-  "notes": "Keynote v1.1.1: Clean-Stage-Modus blendet die obere Menüleiste beim Start von „Referent“ (oder per Taste H) im geteilten Fenster komplett aus"
+  "notes": "Keynote v1.1.2: Eigenes Metallic-Home-Button-Icon & Web-App-Manifest für die KI-Präsentation ergänzt"
 }
