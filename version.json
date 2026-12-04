@@ -1,6 +1,6 @@
 {
-  "version": "1.0.16",
+  "version": "1.0.17",
   "date": "2026-12-04",
   "name": "Projekt-Atlas",
-  "notes": "Interaktive 10–12-Minuten-KI-Keynote (/praesentation/) direkt auf Basis der Live-Atlas-Daten ergänzt"
+  "notes": "Keynote v1.1.0: 2-Fenster-Referentenmodus (🎙️ Referent) für Microsoft Teams mit synchronisierten privaten Sprechernotizen & Timer"
 }

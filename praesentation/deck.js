@@ -6,8 +6,11 @@
 (function () {
   'use strict';
 
-  const DECK_VERSION = '1.0.0';
+  const DECK_VERSION = '1.1.0';
   const TARGET_SECONDS = 11 * 60; // 11:00 Min sweet spot (10–12 min window)
+  const SYNC_KEY = 'atlas_keynote_sync_v1';
+  const isPresenter = new URLSearchParams(window.location.search).get('presenter') === '1';
+  const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('atlas_keynote_sync') : null;
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
@@ -31,9 +34,150 @@
   const overviewToggleBtn = document.getElementById('overviewToggleBtn');
   const overviewCloseBtn = document.getElementById('overviewCloseBtn');
   const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const presenterBtn = document.getElementById('presenterBtn');
 
   const timerBtn = document.getElementById('timerBtn');
   const timerDisplay = document.getElementById('timerDisplay');
+
+  function broadcastState(payload) {
+    const msg = Object.assign({ ts: Date.now() }, payload);
+    try { channel?.postMessage(msg); } catch {}
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(msg)); } catch {}
+  }
+
+  /* ------------------------------------------------------------------------
+     0. Dedicated 2-Window Presenter Console (?presenter=1) for Teams Calls
+     ------------------------------------------------------------------------ */
+  if (isPresenter) {
+    const slideMeta = slides.map((s, i) => ({
+      idx: i,
+      title: s.dataset.title || `Folie ${i + 1}`,
+      time: s.dataset.time || '',
+      notes: s.dataset.notes || ''
+    }));
+    document.body.classList.add('is-presenter-window');
+    document.title = 'Referenten-Ansicht · Projekt-Atlas Keynote';
+    document.querySelector('.deck-shell').style.display = 'none';
+    document.querySelector('.progress-track').style.display = 'none';
+
+    const root = document.createElement('div');
+    root.className = 'presenter-console';
+    root.innerHTML = `
+      <div class="pc-header">
+        <div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem">🎙️ Referenten-Ansicht</div>
+          <div style="font-size:0.75rem;color:var(--text-3)">Nur für dich · in Teams nur das Hauptfenster teilen</div>
+        </div>
+        <span class="pc-badge">LIVE-SYNC AKTIV</span>
+      </div>
+      <div class="pc-timer-row">
+        <div>
+          <div style="font-size:0.72rem;color:var(--text-3);font-family:var(--font-mono)">VORTRAGSZEIT (ZIEL 10–12 MIN)</div>
+          <div class="pc-timer-clock" id="pcTimer">00:00 / 11:00</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="hud-btn" id="pcTimerToggle">▶ Start</button>
+          <button type="button" class="hud-btn" id="pcTimerReset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="pc-slide-card">
+        <div class="pc-slide-meta">
+          <span id="pcCounter">FOLIE 1 / ${total}</span>
+          <span id="pcTime"></span>
+        </div>
+        <div class="pc-slide-title" id="pcTitle"></div>
+        <div class="pc-notes-text" id="pcNotes"></div>
+      </div>
+      <div class="pc-next-box" id="pcNext"></div>
+      <div class="pc-controls">
+        <button type="button" class="pc-nav-btn" id="pcPrev">← Zurück</button>
+        <button type="button" class="pc-nav-btn" id="pcNextBtn">Weiter →</button>
+      </div>
+    `;
+    document.body.appendChild(root);
+
+    let pcIdx = 0;
+    let pcRunning = false;
+    let pcSec = 0;
+    let pcHandle = null;
+
+    const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    const renderPcTimer = () => {
+      const el = document.getElementById('pcTimer');
+      el.textContent = `${fmt(pcSec)} / ${fmt(TARGET_SECONDS)}`;
+      el.style.color = pcSec > 720 ? '#fda4af' : (pcSec >= 600 ? '#fde68a' : (pcRunning ? '#6ee7b7' : '#f4f7fb'));
+      document.getElementById('pcTimerToggle').textContent = pcRunning ? '⏸ Pause' : '▶ Start';
+    };
+    const renderPc = (emit = false) => {
+      const cur = slideMeta[pcIdx];
+      const nxt = slideMeta[pcIdx + 1];
+      document.getElementById('pcCounter').textContent = `FOLIE ${pcIdx + 1} / ${total}`;
+      document.getElementById('pcTime').textContent = `⏱ ${cur.time}`;
+      document.getElementById('pcTitle').textContent = cur.title;
+      document.getElementById('pcNotes').textContent = cur.notes;
+      document.getElementById('pcNext').innerHTML = nxt
+        ? `<strong>Nächste Folie (${pcIdx + 2}):</strong> ${nxt.title} <span style="color:var(--text-3)">(${nxt.time})</span>`
+        : '<strong>Letzte Folie erreicht</strong> · Überleitung in Live-Demo & Q&amp;A';
+      document.getElementById('pcPrev').disabled = pcIdx === 0;
+      document.getElementById('pcNextBtn').disabled = pcIdx === total - 1;
+      if (emit) broadcastState({ type: 'slide', index: pcIdx });
+    };
+
+    const setPcIdx = (idx, emit) => {
+      pcIdx = Math.max(0, Math.min(total - 1, idx));
+      renderPc(emit);
+    };
+
+    document.getElementById('pcPrev').onclick = () => setPcIdx(pcIdx - 1, true);
+    document.getElementById('pcNextBtn').onclick = () => setPcIdx(pcIdx + 1, true);
+    document.getElementById('pcTimerToggle').onclick = () => {
+      pcRunning = !pcRunning;
+      if (pcRunning) {
+        pcHandle = setInterval(() => { pcSec += 1; renderPcTimer(); }, 1000);
+      } else if (pcHandle) {
+        clearInterval(pcHandle);
+        pcHandle = null;
+      }
+      renderPcTimer();
+    };
+    document.getElementById('pcTimerReset').onclick = () => {
+      if (pcHandle) clearInterval(pcHandle);
+      pcHandle = null;
+      pcRunning = false;
+      pcSec = 0;
+      renderPcTimer();
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        setPcIdx(pcIdx + 1, true);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        setPcIdx(pcIdx - 1, true);
+      } else if (e.key.toLowerCase() === 't') {
+        document.getElementById('pcTimerToggle').click();
+      }
+    });
+
+    const handleSyncMsg = (msg) => {
+      if (msg && msg.type === 'slide' && typeof msg.index === 'number' && msg.index !== pcIdx) {
+        setPcIdx(msg.index, false);
+      }
+    };
+    if (channel) channel.onmessage = (e) => handleSyncMsg(e.data);
+    window.addEventListener('storage', (e) => {
+      if (e.key === SYNC_KEY && e.newValue) {
+        try { handleSyncMsg(JSON.parse(e.newValue)); } catch {}
+      }
+    });
+
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    pcIdx = hashMatch ? Math.max(0, Math.min(total - 1, parseInt(hashMatch[1], 10) - 1)) : 0;
+    renderPc(false);
+    renderPcTimer();
+    return;
+  }
 
   /* ------------------------------------------------------------------------
      1. Hydrate Live Stats, Interactive Atlas Graph, Shortcuts & Ideas from data.js
@@ -353,7 +497,7 @@
     });
   }
 
-  function goTo(index) {
+  function goTo(index, emitSync = true) {
     current = Math.max(0, Math.min(total - 1, index));
     slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
     Array.from(slideDots.children).forEach((d, i) => d.classList.toggle('is-active', i === current));
@@ -373,6 +517,7 @@
     try {
       history.replaceState(null, '', `#slide-${current + 1}`);
     } catch {}
+    if (emitSync) broadcastState({ type: 'slide', index: current });
   }
 
   function toggleNotes(force) {
@@ -447,6 +592,27 @@
   overviewToggleBtn.onclick = () => toggleOverview();
   overviewCloseBtn.onclick = () => toggleOverview(false);
   fullscreenBtn.onclick = () => toggleFullscreen();
+  if (presenterBtn) {
+    presenterBtn.onclick = () => {
+      toggleNotes(false); // keep shared main window clean
+      window.open(
+        `./index.html?presenter=1#slide-${current + 1}`,
+        'atlas_keynote_presenter',
+        'width=580,height=740,menubar=no,toolbar=no,location=no,status=no'
+      );
+    };
+  }
+  const handleExternalSync = (msg) => {
+    if (msg && msg.type === 'slide' && typeof msg.index === 'number' && msg.index !== current) {
+      goTo(msg.index, false);
+    }
+  };
+  if (channel) channel.onmessage = (e) => handleExternalSync(e.data);
+  window.addEventListener('storage', (e) => {
+    if (e.key === SYNC_KEY && e.newValue) {
+      try { handleExternalSync(JSON.parse(e.newValue)); } catch {}
+    }
+  });
   timerBtn.onclick = () => toggleTimer();
   timerBtn.ondblclick = (e) => {
     e.preventDefault();
