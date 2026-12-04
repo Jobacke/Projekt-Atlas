@@ -1,6 +1,6 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.13",
   "date": "2026-12-04",
   "name": "Projekt-Atlas",
-  "notes": "Board v3.2.6 (Stadionuhr-Fix Groß-Modus) & Freizeit-Board v1.1.1 (1:1 Chronograph Pro Stoppuhr + Stadionuhr-Fix) dokumentiert"
+  "notes": "Board v3.2.7 (freizeitboard:// App-Wechsel & iPhone-Header), Freizeit-Board v1.1.2 (native macOS-App & 2-Zeilen-iPhone-Header) dokumentiert"
 }
