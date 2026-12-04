@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.13';
-window.ATLAS_SCHEMA = 10;
+window.ATLAS_VERSION = '1.0.14';
+window.ATLAS_SCHEMA = 11;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -226,7 +226,7 @@ window.ATLAS_DEFAULT_DATA = {
     {
       id: 'app-dashboard',
       island: 'command-hub',
-      title: 'App-Dashboard (Command Hub)',
+      title: 'Aufgaben-Board (Command Hub)',
       icon: '🧭',
       type: 'webapp',
       status: 'active',
@@ -236,7 +236,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.7 · board.vjbackhaus.de',
+      techId: 'v3.2.8 · board.vjbackhaus.de',
       shortcuts: [],
       notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Freizeit-Wechsler öffnet auf dem Mac direkt Freizeit-Board.app (freizeitboard://), aufgeräumte 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr sowie schwebende Stadionuhr (2-Wege-Sync :47821, Document-PiP & iPhone Canvas-PiP).'
     },
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.13 · Whiteboard PWA',
+      techId: 'v1.0.14 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
