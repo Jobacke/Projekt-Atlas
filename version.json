@@ -1,6 +1,6 @@
 {
-  "version": "1.0.10",
-  "date": "2026-12-03",
+  "version": "1.0.11",
+  "date": "2026-12-04",
   "name": "Projekt-Atlas",
-  "notes": "Aktuelle Stände synchronisiert: Wohin heute? v1.1.4 (strikte Radien, Tipp-Stepper & 3-fach Sortierung) & Freizeit-Board v1.0.6 (Motorrad-Icon & iPhone-Cockpit)"
+  "notes": "Freizeit-Board v1.1.0 (inkl. Stadionuhr & 2-Wege-Sync), Board v3.2.5 (aufgeräumter Footer/Dock) & BoardDockBar v1.2.0 (Freizeit-Icon in Mac-Menüleiste) dokumentiert"
 }

@@ -266,6 +266,24 @@
       });
     }
 
+    if (curSchema < 8) {
+      ['app-dashboard', 'freizeit-dashboard', 'board-dock-bar', 'projekt-atlas'].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.techId = defNode.techId;
+          curNode.summary = defNode.summary;
+          curNode.notes = defNode.notes;
+        }
+      });
+      ['e-dock-freizeit', 'e-freizeit-stadionuhr'].forEach((edgeId) => {
+        if (!parsed.edges.some((e) => e.id === edgeId)) {
+          const defEdge = defaults.edges.find((e) => e.id === edgeId);
+          if (defEdge) parsed.edges.push(defEdge);
+        }
+      });
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {

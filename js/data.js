@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.10';
-window.ATLAS_SCHEMA = 7;
+window.ATLAS_VERSION = '1.0.11';
+window.ATLAS_SCHEMA = 8;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -236,9 +236,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.4 · board.vjbackhaus.de',
+      techId: 'v3.2.5 · board.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Inkl. Direkt-Wechsler zum Freizeit-Board (Header, Dock & Footer) sowie auslösbarer Stadionuhr: startet am Mac (Safari/Board.app) direkt die native Stadionuhr.app (stadionuhr://) inkl. Echtzeit-2-Wege-Sync über localhost:47821, in Comet Document-PiP + 1-Klick-Mac-App-Übergabe und am iPhone Canvas-PiP.'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Aufgeräumter Direkt-Wechsler zum Freizeit-Board neben der Uhr sowie auslösbare Stadionuhr (stadionuhr:// + 2-Wege-Sync :47821, Comet Document-PiP & iPhone Canvas-PiP).'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.10 · Whiteboard PWA',
+      techId: 'v1.0.11 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -404,13 +404,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 2546,
       y: 156,
-      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, iPhone-Cockpit & Direkt-Wechsel zum Aufgaben-Board.',
+      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, Stadionuhr (PiP & Mac-Sync), iPhone-Cockpit & Aufgaben-Wechsler.',
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.0.6 · freizeit.vjbackhaus.de',
+      techId: 'v1.1.0 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Motorrad-Kompass-Icon (iOS Home-Screen PNGs). Verknüpft Wohin heute?, Mopped, Analytics & Kurvenchronik.'
+      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Motorrad-Kompass-Icon, integrierter schwebender Stadionuhr (inkl. 2-Wege-Sync :47821) & eigenem Mac-Menüleisten-Icon neben Board.'
     },
     {
       id: 'entdeckungen',
@@ -557,13 +557,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'auto',
       x: 1183,
       y: 882,
-      summary: 'Eigene Mac-Dock-Leiste für das Command Hub sowie Dual-Monitor-Dock-Steuerung beim Systemstart.',
+      summary: 'Eigene Mac-Menüleisten-Icons für Dock, Board & Freizeit-Board direkt neben dem Kameraausschnitt (sowie auf externen Monitoren).',
       trigger: 'Automatisch beim Mac-Login (RunAtLoad)',
       url: '',
       repo: 'scratch/board-dock-bar',
-      techId: 'boarddockbar + dualdock',
+      techId: 'v1.2.0 · boarddockbar + dualdock',
       shortcuts: [],
-      notes: 'LaunchAgents: de.vjbackhaus.boarddockbar und com.johannes.dualdock.'
+      notes: 'LaunchAgents: de.vjbackhaus.boarddockbar (v1.2.0: Dock links, Board + Freizeit rechts) und com.johannes.dualdock.'
     },
     {
       id: 'unified-remote',
@@ -704,8 +704,10 @@ window.ATLAS_DEFAULT_DATA = {
     /* Cross-Island -> Command Hub */
     { id: 'e-board-cockpit', from: 'app-dashboard', to: 'gesundheitscockpit', label: 'App-Start', kind: 'active' },
     { id: 'e-board-mopped', from: 'app-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
-    { id: 'e-dock-board', from: 'board-dock-bar', to: 'app-dashboard', label: 'Mac-Dock-Starter', kind: 'auto' },
+    { id: 'e-dock-board', from: 'board-dock-bar', to: 'app-dashboard', label: 'Mac-Menüleiste', kind: 'auto' },
+    { id: 'e-dock-freizeit', from: 'board-dock-bar', to: 'freizeit-dashboard', label: 'Mac-Menüleiste', kind: 'auto' },
     { id: 'e-board-stadionuhr', from: 'app-dashboard', to: 'stadionuhr-mac', label: '2-Wege-Sync :47821', kind: 'auto' },
+    { id: 'e-freizeit-stadionuhr', from: 'freizeit-dashboard', to: 'stadionuhr-mac', label: '2-Wege-Sync :47821', kind: 'auto' },
 
     /* Freizeit, Mopped & Sport */
     { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },
