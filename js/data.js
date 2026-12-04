@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.11';
-window.ATLAS_SCHEMA = 8;
+window.ATLAS_VERSION = '1.0.12';
+window.ATLAS_SCHEMA = 9;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -236,9 +236,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://board.vjbackhaus.de/',
       repo: 'Jobacke/App-Dashboard',
-      techId: 'v3.2.5 · board.vjbackhaus.de',
+      techId: 'v3.2.6 · board.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Aufgeräumter Direkt-Wechsler zum Freizeit-Board neben der Uhr sowie auslösbare Stadionuhr (stadionuhr:// + 2-Wege-Sync :47821, Comet Document-PiP & iPhone Canvas-PiP).'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems. Aufgeräumter Direkt-Wechsler zum Freizeit-Board neben der Uhr, Chronograph Pro Stoppuhr sowie schwebende Stadionuhr (Fix im Groß-Modus gegen Kopfzeilen-Überlappung, stadionuhr:// + 2-Wege-Sync :47821, Document-PiP & iPhone Canvas-PiP).'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.11 · Whiteboard PWA',
+      techId: 'v1.0.12 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -404,13 +404,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 2546,
       y: 156,
-      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, Stadionuhr (PiP & Mac-Sync), iPhone-Cockpit & Aufgaben-Wechsler.',
+      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, Chronograph Pro Stoppuhr + Stadionuhr (PiP & Mac-Sync), iPhone-Cockpit & Aufgaben-Wechsler.',
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.1.0 · freizeit.vjbackhaus.de',
+      techId: 'v1.1.1 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Motorrad-Kompass-Icon, integrierter schwebender Stadionuhr (inkl. 2-Wege-Sync :47821) & eigenem Mac-Menüleisten-Icon neben Board.'
+      notes: 'Schwester-Board zu board.vjbackhaus.de mit eigenem Metallic-Motorrad-Kompass-Icon, 1:1 integrierter Chronograph Pro Stoppuhr + schwebender Stadionuhr (Groß-Modus-Fix, 2-Wege-Sync :47821) & eigenem Mac-Menüleisten-Icon neben Board.'
     },
     {
       id: 'entdeckungen',

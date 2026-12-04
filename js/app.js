@@ -284,6 +284,18 @@
       });
     }
 
+    if (curSchema < 9) {
+      ['app-dashboard', 'freizeit-dashboard', 'projekt-atlas'].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.techId = defNode.techId;
+          curNode.summary = defNode.summary;
+          curNode.notes = defNode.notes;
+        }
+      });
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {

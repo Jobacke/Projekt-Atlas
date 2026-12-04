@@ -1,6 +1,6 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.12",
   "date": "2026-12-04",
   "name": "Projekt-Atlas",
-  "notes": "Freizeit-Board v1.1.0 (inkl. Stadionuhr & 2-Wege-Sync), Board v3.2.5 (aufgeräumter Footer/Dock) & BoardDockBar v1.2.0 (Freizeit-Icon in Mac-Menüleiste) dokumentiert"
+  "notes": "Board v3.2.6 (Stadionuhr-Fix Groß-Modus) & Freizeit-Board v1.1.1 (1:1 Chronograph Pro Stoppuhr + Stadionuhr-Fix) dokumentiert"
 }
