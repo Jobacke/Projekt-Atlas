@@ -6,7 +6,51 @@
 (function () {
   'use strict';
 
-  const DECK_VERSION = '1.1.2';
+  const DECK_VERSION = '1.1.4';
+
+  async function applyDeckUpdate() {
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      }
+    } catch {}
+    const u = new URL(window.location.href);
+    u.searchParams.set('_r', String(Date.now()));
+    window.location.replace(u.toString());
+  }
+
+  async function checkDeckUpdate() {
+    const pill = document.getElementById('deckVersion');
+    const origText = pill ? pill.textContent : '';
+    try {
+      const res = await fetch(`../version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const info = await res.json();
+      const localAtlas = window.ATLAS_VERSION ? String(window.ATLAS_VERSION) : '';
+      const remoteVer = info && typeof info.version === 'string' ? info.version.trim() : '';
+      if (remoteVer && localAtlas && remoteVer !== localAtlas) {
+        if (pill) pill.textContent = `Lade v${remoteVer}…`;
+        setTimeout(applyDeckUpdate, 400);
+      } else if (pill) {
+        pill.textContent = '✓ Aktuell';
+        setTimeout(() => { pill.textContent = origText; }, 1600);
+      }
+    } catch {
+      applyDeckUpdate();
+    }
+  }
+
+  document.getElementById('deckVersion')?.addEventListener('click', checkDeckUpdate);
+  const deckPill = document.getElementById('deckVersion');
+  if (deckPill) {
+    deckPill.style.cursor = 'pointer';
+    deckPill.title = 'Klicken zum Prüfen & Laden neuer Versionen';
+  }
   const TARGET_SECONDS = 11 * 60; // 11:00 Min sweet spot (10–12 min window)
   const SYNC_KEY = 'atlas_keynote_sync_v1';
   const isPresenter = new URLSearchParams(window.location.search).get('presenter') === '1';

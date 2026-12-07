@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.20';
-window.ATLAS_SCHEMA = 13;
+window.ATLAS_VERSION = '1.0.21';
+window.ATLAS_SCHEMA = 14;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -148,7 +148,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://cockpit.vjbackhaus.de/',
       repo: 'Jobacke/Gesundheitscockpit',
-      techId: 'cockpit.vjbackhaus.de',
+      techId: 'v2.0.15 · cockpit.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direkt-Tabs: ?tab=verlauf und ?tab=konstanz. Eingebunden im App-Dashboard.'
     },
@@ -236,7 +236,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://aufgaben.vjbackhaus.de/',
       repo: 'Jobacke/Aufgaben-Dashboard',
-      techId: 'v3.3.1 · aufgaben.vjbackhaus.de',
+      techId: 'v3.3.2 · aufgaben.vjbackhaus.de',
       shortcuts: [],
       notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems mit eigener nativer macOS-App (~/Applications/Aufgaben-Board.app + aufgabenboard://). Nahtloser App-Wechsel zu Freizeit-Board.app (freizeitboard://) sowie iOS-PWA-Vollbild-Wechsel ohne Safari-Overlay (X) & sauberer Safe-Area, 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr & schwebende Stadionuhr (2-Wege-Sync :47821).'
     },
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.20 · Whiteboard PWA',
+      techId: 'v1.0.21 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -270,7 +270,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://remembers.vjbackhaus.de/',
       repo: 'Jobacke/Remembers',
-      techId: 'remembers.vjbackhaus.de',
+      techId: 'v5.4.7 · remembers.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schnellstart für neue Sprachnotiz: https://remembers.vjbackhaus.de/?aktion=aufnahme'
     },
@@ -287,7 +287,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: 'Bei NFC-Sticker-Scan / QR-Code',
       url: 'https://sticker.vjbackhaus.de/',
       repo: 'Jobacke/NFC-Sticker',
-      techId: 'v1.0.3 · sticker.vjbackhaus.de',
+      techId: 'v1.0.4 · sticker.vjbackhaus.de',
       shortcuts: [],
       notes: 'Basis-Idee lässt sich später super mit dem Werkstatt-/Keller-Radar verknüpfen.'
     },
@@ -306,7 +306,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://tagebuch.vjbackhaus.de/',
       repo: 'Jobacke/Moppedtagebuch',
-      techId: 'tagebuch.vjbackhaus.de',
+      techId: 'v2.5.1 · tagebuch.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schnelllinks: ?quick=1 (KM & Tanken) und /service (Service & HU/AU). Liefert Live-Touren & Telemetrie per Apps-Script/JSONP-Cloud-Sync direkt in die Kurvenchronik.'
     },
@@ -374,7 +374,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/kurvenchronik/',
       repo: 'Jobacke/Freizeit-Dashboard (/kurvenchronik)',
-      techId: 'v1.6.16 · freizeit.vjbackhaus.de/kurvenchronik',
+      techId: 'v1.6.17 · freizeit.vjbackhaus.de/kurvenchronik',
       shortcuts: [],
       notes: 'Integriert im Freizeit-Board ohne Browser-Wechsel (Mac-App & iPhone-PWA). Features: Echter 3D-Scan der Kawasaki Versys 1000 SE (2K-GLB, 60-FPS-Glättung, 0,05x–10x Tempo), 6 Live-Schieberegler-Filter (Schräglage, Kurvenjäger, Spitzkehren, Flow, Trail-Braking, L/R-Symmetrie), klickbare Rekorde-Bestenliste, Coach mit Real-Telemetrie A/B- & Pre-/Post-Ride-Auswertung, dynamischer OSRM-Trainingsrouten-Entwerfer (40–350 km) sowie TomTom-optimierter GPX-1.1-, Apple- & Google-Maps-Export.'
     },
@@ -391,7 +391,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://analytics.vjbackhaus.de/',
       repo: 'Jobacke/strava-analytics',
-      techId: 'analytics.vjbackhaus.de',
+      techId: 'v2.14.8 · analytics.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direktlink KICKR Headwind: https://analytics.vjbackhaus.de/?headwind=1'
     },
@@ -425,7 +425,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.6.16 · freizeit.vjbackhaus.de',
+      techId: 'v1.6.17 · freizeit.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel zum Aufgaben-Board ohne Safari-Overlay (X) & sauberer Safe-Area. Hostet Kurvenchronik (/kurvenchronik/) und Wohin heute? (/entdecker/) direkt im App-Fenster ohne Browser-Umweg; dazu 1:1 Chronograph Pro + Stadionuhr (:47821) & Mac-Menüleisten-Icon.'
     },
@@ -461,7 +461,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://schicht.vjbackhaus.de/',
       repo: 'Jobacke/Schichttagebuch',
-      techId: 'v3.4.10 · schicht.vjbackhaus.de',
+      techId: 'v3.4.11 · schicht.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direkt-Abruf CareMan Sync: https://schicht.vjbackhaus.de/?abruf=1. Board-Bridge unterstützt aufgaben.vjbackhaus.de, freizeit.vjbackhaus.de & familiendashboard.vjbackhaus.de.'
     },
@@ -495,7 +495,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://wissen.vjbackhaus.de/',
       repo: 'Jobacke/WissenRD',
-      techId: 'wissen.vjbackhaus.de',
+      techId: 'v1.15.3 · wissen.vjbackhaus.de',
       shortcuts: [],
       notes: 'Unterstützt Direkt-Suche (?q=...) sowie Schnell-Sprung zu Medikamenten und Algorithmen.'
     },
@@ -512,7 +512,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://simulator.vjbackhaus.de/',
       repo: 'Jobacke/Fallsimulator',
-      techId: 'simulator.vjbackhaus.de',
+      techId: 'v1.0.3 · simulator.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direktlinks: #/heute (Fall des Tages) und #/verlauf.'
     },
@@ -529,7 +529,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://zna.vjbackhaus.de/',
       repo: 'Jobacke/ZNA-Navi',
-      techId: 'v2.5.1 · zna.vjbackhaus.de',
+      techId: 'v2.5.2 · zna.vjbackhaus.de',
       shortcuts: [],
       notes: 'Leitstellen-Direktansicht: ?ansicht=leitstellen. Mehrere Ordner (z. B. ZNA + JUH / Dienst) kombinierbar.'
     },

@@ -378,6 +378,28 @@
       if (entEdge) entEdge.label = 'Same-Origin & Cockpit';
     }
 
+    if (curSchema < 14) {
+      [
+        'gesundheitscockpit',
+        'app-dashboard',
+        'projekt-atlas',
+        'remembers',
+        'nfc-sticker',
+        'moppedtagebuch',
+        'kurvenchronik',
+        'strava-analytics',
+        'freizeit-dashboard',
+        'schichttagebuch',
+        'wissen-rd',
+        'fallsimulator',
+        'zna-navi'
+      ].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) curNode.techId = defNode.techId;
+      });
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {
@@ -1753,10 +1775,58 @@
     drawMinimap();
   });
 
+  /* ---- Version Update Check ---- */
+  async function applyUpdateAndReload() {
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      }
+    } catch {}
+    const u = new URL(window.location.href);
+    u.searchParams.set('_r', String(Date.now()));
+    window.location.replace(u.toString());
+  }
+
+  async function checkForUpdate(manual = false) {
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const info = await res.json();
+      const remoteVer = info && typeof info.version === 'string' ? info.version.trim() : '';
+      if (remoteVer && remoteVer !== String(window.ATLAS_VERSION)) {
+        showToast(`Neue Version v${remoteVer} gefunden – wird geladen…`);
+        setTimeout(applyUpdateAndReload, 500);
+      } else if (manual) {
+        showToast(`✓ Projekt-Atlas v${window.ATLAS_VERSION} ist aktuell!`);
+      }
+    } catch {
+      if (manual) showToast(`Installiert: v${window.ATLAS_VERSION} (Update-Check offline nicht möglich)`);
+    }
+  }
+
   /* ---- Bootstrap ---- */
   function init() {
     el.headerVersion.textContent = `v${window.ATLAS_VERSION}`;
     el.footerVersion.textContent = `v${window.ATLAS_VERSION}`;
+    [el.headerVersion, el.footerVersion].forEach((node) => {
+      if (!node) return;
+      node.style.cursor = 'pointer';
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.title = 'Klicken zum Prüfen & Laden neuer Versionen';
+      node.addEventListener('click', () => checkForUpdate(true));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          checkForUpdate(true);
+        }
+      });
+    });
 
     // Lock card dragging by default on narrow touch screens to prevent accidental moves while panning
     if (window.innerWidth <= 720) {

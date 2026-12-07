@@ -1,6 +1,6 @@
 {
-  "version": "1.0.20",
+  "version": "1.0.21",
   "date": "2026-12-07",
   "name": "Projekt-Atlas",
-  "notes": "Kurvenchronik (v1.6.16) als eigene Karte ergänzt sowie Wohin heute? (v1.2.5), Freizeit-Board (v1.6.16), Aufgaben-Board (v3.3.1), Schichttagebuch (v3.4.10) & Keynote aktualisiert"
+  "notes": "Klick auf die Versionsnummer prüft und übernimmt eine neuere Version sofort (+ aktuelle Versionsstände aller Apps nachgezogen)"
 }
