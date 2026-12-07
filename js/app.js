@@ -378,7 +378,7 @@
       if (entEdge) entEdge.label = 'Same-Origin & Cockpit';
     }
 
-    if (curSchema < 15) {
+    if (curSchema < 16) {
       [
         'gesundheitscockpit',
         'app-dashboard',
@@ -396,7 +396,10 @@
       ].forEach((id) => {
         const defNode = defaults.nodes.find((n) => n.id === id);
         const curNode = parsed.nodes.find((n) => n.id === id);
-        if (curNode && defNode) curNode.techId = defNode.techId;
+        if (curNode && defNode) {
+          curNode.techId = defNode.techId;
+          if (id === 'kurvenchronik') curNode.notes = defNode.notes;
+        }
       });
     }
 

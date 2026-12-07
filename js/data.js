@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.22';
-window.ATLAS_SCHEMA = 15;
+window.ATLAS_VERSION = '1.0.23';
+window.ATLAS_SCHEMA = 16;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.22 · Whiteboard PWA',
+      techId: 'v1.0.23 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -374,9 +374,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/kurvenchronik/',
       repo: 'Jobacke/Freizeit-Dashboard (/kurvenchronik)',
-      techId: 'v1.6.17 · freizeit.vjbackhaus.de/kurvenchronik',
+      techId: 'v1.6.19 · freizeit.vjbackhaus.de/kurvenchronik',
       shortcuts: [],
-      notes: 'Integriert im Freizeit-Board ohne Browser-Wechsel (Mac-App & iPhone-PWA). Features: Echter 3D-Scan der Kawasaki Versys 1000 SE (2K-GLB, 60-FPS-Glättung, 0,05x–10x Tempo), 6 Live-Schieberegler-Filter (Schräglage, Kurvenjäger, Spitzkehren, Flow, Trail-Braking, L/R-Symmetrie), klickbare Rekorde-Bestenliste, Coach mit Real-Telemetrie A/B- & Pre-/Post-Ride-Auswertung, dynamischer OSRM-Trainingsrouten-Entwerfer (40–350 km) sowie TomTom-optimierter GPX-1.1-, Apple- & Google-Maps-Export.'
+      notes: 'Integriert im Freizeit-Board ohne Browser-Wechsel (Mac-App & iPhone-PWA). Features: Optimierter 3D-Scan der Kawasaki Versys 1000 SE (719 KB GLB, Cache-First & Preload, 60-FPS-Glättung, 0,05x–10x Tempo), 6 Live-Schieberegler-Filter (Schräglage, Kurvenjäger, Spitzkehren, Flow, Trail-Braking, L/R-Symmetrie), klickbare Rekorde-Bestenliste, Coach mit Real-Telemetrie A/B- & Pre-/Post-Ride-Auswertung, dynamischer OSRM-Trainingsrouten-Entwerfer (40–350 km) sowie TomTom-optimierter GPX-1.1-, Apple- & Google-Maps-Export.'
     },
     {
       id: 'strava-analytics',
@@ -425,7 +425,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.6.17 · freizeit.vjbackhaus.de',
+      techId: 'v1.6.19 · freizeit.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel zum Aufgaben-Board ohne Safari-Overlay (X) & sauberer Safe-Area. Hostet Kurvenchronik (/kurvenchronik/) und Wohin heute? (/entdecker/) direkt im App-Fenster ohne Browser-Umweg; dazu 1:1 Chronograph Pro + Stadionuhr (:47821) & Mac-Menüleisten-Icon.'
     },
