@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.21';
-window.ATLAS_SCHEMA = 14;
+window.ATLAS_VERSION = '1.0.22';
+window.ATLAS_SCHEMA = 15;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -148,7 +148,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://cockpit.vjbackhaus.de/',
       repo: 'Jobacke/Gesundheitscockpit',
-      techId: 'v2.0.15 · cockpit.vjbackhaus.de',
+      techId: 'v2.0.16 · cockpit.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direkt-Tabs: ?tab=verlauf und ?tab=konstanz. Eingebunden im App-Dashboard.'
     },
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.21 · Whiteboard PWA',
+      techId: 'v1.0.22 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -270,7 +270,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://remembers.vjbackhaus.de/',
       repo: 'Jobacke/Remembers',
-      techId: 'v5.4.7 · remembers.vjbackhaus.de',
+      techId: 'v5.4.8 · remembers.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schnellstart für neue Sprachnotiz: https://remembers.vjbackhaus.de/?aktion=aufnahme'
     },
@@ -287,7 +287,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: 'Bei NFC-Sticker-Scan / QR-Code',
       url: 'https://sticker.vjbackhaus.de/',
       repo: 'Jobacke/NFC-Sticker',
-      techId: 'v1.0.4 · sticker.vjbackhaus.de',
+      techId: 'v1.0.5 · sticker.vjbackhaus.de',
       shortcuts: [],
       notes: 'Basis-Idee lässt sich später super mit dem Werkstatt-/Keller-Radar verknüpfen.'
     },
@@ -306,7 +306,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://tagebuch.vjbackhaus.de/',
       repo: 'Jobacke/Moppedtagebuch',
-      techId: 'v2.5.1 · tagebuch.vjbackhaus.de',
+      techId: 'v2.5.2 · tagebuch.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schnelllinks: ?quick=1 (KM & Tanken) und /service (Service & HU/AU). Liefert Live-Touren & Telemetrie per Apps-Script/JSONP-Cloud-Sync direkt in die Kurvenchronik.'
     },
@@ -391,7 +391,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://analytics.vjbackhaus.de/',
       repo: 'Jobacke/strava-analytics',
-      techId: 'v2.14.8 · analytics.vjbackhaus.de',
+      techId: 'v2.14.9 · analytics.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direktlink KICKR Headwind: https://analytics.vjbackhaus.de/?headwind=1'
     },
@@ -461,7 +461,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://schicht.vjbackhaus.de/',
       repo: 'Jobacke/Schichttagebuch',
-      techId: 'v3.4.11 · schicht.vjbackhaus.de',
+      techId: 'v3.4.12 · schicht.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direkt-Abruf CareMan Sync: https://schicht.vjbackhaus.de/?abruf=1. Board-Bridge unterstützt aufgaben.vjbackhaus.de, freizeit.vjbackhaus.de & familiendashboard.vjbackhaus.de.'
     },
@@ -495,7 +495,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://wissen.vjbackhaus.de/',
       repo: 'Jobacke/WissenRD',
-      techId: 'v1.15.3 · wissen.vjbackhaus.de',
+      techId: 'v1.15.4 · wissen.vjbackhaus.de',
       shortcuts: [],
       notes: 'Unterstützt Direkt-Suche (?q=...) sowie Schnell-Sprung zu Medikamenten und Algorithmen.'
     },
@@ -512,7 +512,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://simulator.vjbackhaus.de/',
       repo: 'Jobacke/Fallsimulator',
-      techId: 'v1.0.3 · simulator.vjbackhaus.de',
+      techId: 'v1.0.4 · simulator.vjbackhaus.de',
       shortcuts: [],
       notes: 'Direktlinks: #/heute (Fall des Tages) und #/verlauf.'
     },
@@ -529,7 +529,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://zna.vjbackhaus.de/',
       repo: 'Jobacke/ZNA-Navi',
-      techId: 'v2.5.2 · zna.vjbackhaus.de',
+      techId: 'v2.5.3 · zna.vjbackhaus.de',
       shortcuts: [],
       notes: 'Leitstellen-Direktansicht: ?ansicht=leitstellen. Mehrere Ordner (z. B. ZNA + JUH / Dienst) kombinierbar.'
     },

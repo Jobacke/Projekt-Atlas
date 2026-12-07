@@ -378,7 +378,7 @@
       if (entEdge) entEdge.label = 'Same-Origin & Cockpit';
     }
 
-    if (curSchema < 14) {
+    if (curSchema < 15) {
       [
         'gesundheitscockpit',
         'app-dashboard',

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "date": "2026-12-07",
   "name": "Projekt-Atlas",
-  "notes": "Klick auf die Versionsnummer prüft und übernimmt eine neuere Version sofort (+ aktuelle Versionsstände aller Apps nachgezogen)"
+  "notes": "Aktuelle Versionsstände aller Web-Apps nach Vereinheitlichung der Header-Versionsbadges synchronisiert"
 }
