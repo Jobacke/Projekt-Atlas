@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.0.19';
-window.ATLAS_SCHEMA = 12;
+window.ATLAS_VERSION = '1.0.20';
+window.ATLAS_SCHEMA = 13;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -236,9 +236,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://aufgaben.vjbackhaus.de/',
       repo: 'Jobacke/Aufgaben-Dashboard',
-      techId: 'v3.2.9 · aufgaben.vjbackhaus.de',
+      techId: 'v3.3.1 · aufgaben.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems mit eigener nativer macOS-App (~/Applications/Aufgaben-Board.app + aufgabenboard://). Nahtloser App-Wechsel zu Freizeit-Board.app (freizeitboard://), aufgeräumte 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr & schwebende Stadionuhr (2-Wege-Sync :47821).'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems mit eigener nativer macOS-App (~/Applications/Aufgaben-Board.app + aufgabenboard://). Nahtloser App-Wechsel zu Freizeit-Board.app (freizeitboard://) sowie iOS-PWA-Vollbild-Wechsel ohne Safari-Overlay (X) & sauberer Safe-Area, 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr & schwebende Stadionuhr (2-Wege-Sync :47821).'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.0.19 · Whiteboard PWA',
+      techId: 'v1.0.20 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -296,19 +296,19 @@ window.ATLAS_DEFAULT_DATA = {
     {
       id: 'moppedtagebuch',
       island: 'mopped-sport',
-      title: 'Moppedtagebuch & Kurvenchronik',
+      title: 'Moppedtagebuch',
       icon: '🏍️',
       type: 'webapp',
       status: 'active',
       x: 1914,
       y: 132,
-      summary: 'Tourenbuch, Kilometerstand & Tanken, Service/HU-AU-Übersicht sowie GPX-Kurvenchronik.',
+      summary: 'Tourenbuch, Kilometerstand & Tanken, Service/HU-AU-Übersicht sowie Firestore-Cloud-Quelle für die Kurvenchronik.',
       trigger: '',
       url: 'https://tagebuch.vjbackhaus.de/',
       repo: 'Jobacke/Moppedtagebuch',
       techId: 'tagebuch.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schnelllinks: ?quick=1 (KM & Tanken) und /service (Service & HU/AU). GPX-Daten unter Documents/Kurvenchronik.'
+      notes: 'Schnelllinks: ?quick=1 (KM & Tanken) und /service (Service & HU/AU). Liefert Live-Touren & Telemetrie per Apps-Script/JSONP-Cloud-Sync direkt in die Kurvenchronik.'
     },
     {
       id: 'kb-mopped',
@@ -362,6 +362,23 @@ window.ATLAS_DEFAULT_DATA = {
       notes: 'Ideal für schnelles Umschalten zwischen Navigations-Apps je nach Tour.'
     },
     {
+      id: 'kurvenchronik',
+      island: 'mopped-sport',
+      title: 'Kurvenchronik (3D-Telemetrie & Coach)',
+      icon: '🏁',
+      type: 'webapp',
+      status: 'active',
+      x: 2230,
+      y: 132,
+      summary: 'Eigenständige Same-Origin-PWA für Kurvenstatistik (97+ RideLink-Touren + Moppedtagebuch Cloud-Sync), Kammschen Kreis, 3D-Replay der Kawasaki Versys 1000 SE, Trainingscoach & OSRM-Routenplaner.',
+      trigger: '',
+      url: 'https://freizeit.vjbackhaus.de/kurvenchronik/',
+      repo: 'Jobacke/Freizeit-Dashboard (/kurvenchronik)',
+      techId: 'v1.6.16 · freizeit.vjbackhaus.de/kurvenchronik',
+      shortcuts: [],
+      notes: 'Integriert im Freizeit-Board ohne Browser-Wechsel (Mac-App & iPhone-PWA). Features: Echter 3D-Scan der Kawasaki Versys 1000 SE (2K-GLB, 60-FPS-Glättung, 0,05x–10x Tempo), 6 Live-Schieberegler-Filter (Schräglage, Kurvenjäger, Spitzkehren, Flow, Trail-Braking, L/R-Symmetrie), klickbare Rekorde-Bestenliste, Coach mit Real-Telemetrie A/B- & Pre-/Post-Ride-Auswertung, dynamischer OSRM-Trainingsrouten-Entwerfer (40–350 km) sowie TomTom-optimierter GPX-1.1-, Apple- & Google-Maps-Export.'
+    },
+    {
       id: 'strava-analytics',
       island: 'mopped-sport',
       title: 'Strava Analytics & Headwind',
@@ -369,7 +386,7 @@ window.ATLAS_DEFAULT_DATA = {
       type: 'webapp',
       status: 'active',
       x: 2230,
-      y: 198,
+      y: 330,
       summary: 'Sport- & Trainingsauswertung für Rad/Zwift inklusive direkter KICKR-Headwind-Steuerung.',
       trigger: '',
       url: 'https://analytics.vjbackhaus.de/',
@@ -386,7 +403,7 @@ window.ATLAS_DEFAULT_DATA = {
       type: 'shortcut',
       status: 'active',
       x: 2230,
-      y: 422,
+      y: 528,
       summary: 'Aktiviert den passenden Zwift-Fokusmodus fürs ungestörte Indoor-Radtraining.',
       trigger: 'Beim Start von Zwift / per Tipp',
       url: '',
@@ -404,13 +421,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 2546,
       y: 156,
-      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), Ideen-Merkliste, Chronograph Pro Stoppuhr + Stadionuhr (PiP & Mac-Sync), iPhone-Cockpit & Aufgaben-Wechsler.',
+      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), integrierte Same-Origin-Apps (Kurvenchronik & Wohin heute?), Ideen-Merkliste, Chronograph Pro + Stadionuhr & Aufgaben-Wechsler.',
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.1.3 · freizeit.vjbackhaus.de',
+      techId: 'v1.6.16 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), nahtlosem App-Wechsel zu Aufgaben-Board.app (aufgabenboard://), identischer 2-Zeilen-iPhone-Kopfzeile, 1:1 Chronograph Pro Stoppuhr + Stadionuhr (2-Wege-Sync :47821) & Mac-Menüleisten-Icon neben Aufgaben.'
+      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel zum Aufgaben-Board ohne Safari-Overlay (X) & sauberer Safe-Area. Hostet Kurvenchronik (/kurvenchronik/) und Wohin heute? (/entdecker/) direkt im App-Fenster ohne Browser-Umweg; dazu 1:1 Chronograph Pro + Stadionuhr (:47821) & Mac-Menüleisten-Icon.'
     },
     {
       id: 'entdeckungen',
@@ -421,13 +438,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 2546,
       y: 424,
-      summary: 'Spontan-Ausflugs-Glücksrad & „Nebel des Krieges“-Entdecker-Karte ab 85579 Neubiberg mit strikten Hin-/Rückweg-Radien, Live-Wetter, Apple/Google Maps & Sammelbuch.',
+      summary: 'Spontan-Ausflugs-Glücksrad & „Nebel des Krieges“-Entdecker-Karte ab Neubiberg (oder GPS/Ortssuche) mit Zeit-Schieberegler (0,5–8 Std.), Mopped/Auto-, Fahrrad-, Fuß- & Bahn/ÖPNV-Profil, 7-Tage-Ausflugswetter & GPX-Route-Download.',
       trigger: '',
       url: 'https://entdeckung.vjbackhaus.de/',
-      repo: 'Jobacke/Entdeckungen',
-      techId: 'v1.1.4 · entdeckung.vjbackhaus.de',
+      repo: 'Jobacke/Entdeckungen (+ /entdecker)',
+      techId: 'v1.2.5 · entdeckung.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Aus Ideen-Werkstatt Nr. 1! Direktes Tipp-Durchblättern & Wischen, vollständige Zielliste, 3-fach Sortierung (Beste Tipps / Entfernung / Noch im Nebel), Direkt-Tabs ?tab=gluecksrad|karte|tagebuch.'
+      notes: 'Aus Ideen-Werkstatt Nr. 1 — jetzt auch als integrierte Same-Origin-Web-App direkt im Freizeit-Board (freizeit.vjbackhaus.de/entdecker/) ohne Safari-Wechsel! Neu bis v1.2.5: schlanke Filter- & Wetterleiste, Zeit-Schieberegler (0,5–8 Std.) mit strikter Filter-Durchsetzung, eigenes Bahn/ÖPNV-Profil mit Wege-/Wartezeit, individueller 24h-/7-Tage-Ausflugs-Wetterbericht (bestes Zeitfenster & Aktivitäts-Check), OSRM-GPX-Route-Download (iPhone Share-Sheet & macOS Web-App) neben Apple/Google Maps, seitliche Zielliste & Live-Update-Badge.'
     },
 
     /* ===================== INSEL 4: RETTUNGSDIENST & WISSEN ===================== */
@@ -444,9 +461,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://schicht.vjbackhaus.de/',
       repo: 'Jobacke/Schichttagebuch',
-      techId: 'schicht.vjbackhaus.de',
+      techId: 'v3.4.10 · schicht.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Direkt-Abruf CareMan Sync: https://schicht.vjbackhaus.de/?abruf=1'
+      notes: 'Direkt-Abruf CareMan Sync: https://schicht.vjbackhaus.de/?abruf=1. Board-Bridge unterstützt aufgaben.vjbackhaus.de, freizeit.vjbackhaus.de & familiendashboard.vjbackhaus.de.'
     },
     {
       id: 'schichttagebuch-autopilot',
@@ -711,9 +728,12 @@ window.ATLAS_DEFAULT_DATA = {
 
     /* Freizeit, Mopped & Sport */
     { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },
-    { id: 'e-freizeit-entdeckungen', from: 'freizeit-dashboard', to: 'entdeckungen', label: 'App-Start & Cockpit', kind: 'active' },
+    { id: 'e-freizeit-kurvenchronik', from: 'freizeit-dashboard', to: 'kurvenchronik', label: 'Same-Origin PWA', kind: 'active' },
+    { id: 'e-freizeit-entdeckungen', from: 'freizeit-dashboard', to: 'entdeckungen', label: 'Same-Origin & Cockpit', kind: 'active' },
     { id: 'e-freizeit-mopped', from: 'freizeit-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
     { id: 'e-freizeit-strava', from: 'freizeit-dashboard', to: 'strava-analytics', label: 'App-Start', kind: 'active' },
+    { id: 'e-mopped-kurvenchronik', from: 'moppedtagebuch', to: 'kurvenchronik', label: 'Cloud-Sync Telemetrie', kind: 'auto' },
+    { id: 'e-kbmopped-kurvenchronik', from: 'kb-mopped', to: 'kurvenchronik', label: 'GPX / RideLink', kind: 'auto' },
     { id: 'e-entdeckungen-mopped', from: 'entdeckungen', to: 'moppedtagebuch', label: 'Spontan-Touren', kind: 'active' },
     { id: 'e-kbmopped-tagebuch', from: 'kb-mopped', to: 'moppedtagebuch', label: 'RideLink Auto', kind: 'auto' },
     { id: 'e-kbzwift-strava', from: 'kb-zwift', to: 'strava-analytics', label: 'Training & Fokus', kind: 'active' },

@@ -335,6 +335,49 @@
       });
     }
 
+    if (curSchema < 13) {
+      if (!parsed.nodes.some((n) => n.id === 'kurvenchronik')) {
+        const defKurven = defaults.nodes.find((n) => n.id === 'kurvenchronik');
+        if (defKurven) parsed.nodes.push(defKurven);
+      }
+
+      // Shift Strava & Zwift down in column 2 if still at legacy defaults so Kurvenchronik fits cleanly above
+      const stravaNode = parsed.nodes.find((n) => n.id === 'strava-analytics');
+      if (stravaNode && stravaNode.x === 2230 && stravaNode.y === 198) stravaNode.y = 330;
+      const zwiftNode = parsed.nodes.find((n) => n.id === 'kb-zwift');
+      if (zwiftNode && zwiftNode.x === 2230 && zwiftNode.y === 422) zwiftNode.y = 528;
+
+      [
+        'app-dashboard',
+        'freizeit-dashboard',
+        'entdeckungen',
+        'moppedtagebuch',
+        'schichttagebuch',
+        'projekt-atlas'
+      ].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.title = defNode.title;
+          curNode.url = defNode.url;
+          curNode.repo = defNode.repo;
+          curNode.techId = defNode.techId;
+          curNode.summary = defNode.summary;
+          curNode.notes = defNode.notes;
+        }
+      });
+
+      ['e-freizeit-kurvenchronik', 'e-mopped-kurvenchronik', 'e-kbmopped-kurvenchronik'].forEach((edgeId) => {
+        if (!parsed.edges.some((e) => e.id === edgeId)) {
+          const defEdge = defaults.edges.find((e) => e.id === edgeId);
+          if (defEdge) parsed.edges.push(defEdge);
+        }
+      });
+
+      const entEdge = (parsed.edges || []).find((e) => e.id === 'e-freizeit-entdeckungen');
+      if (entEdge) entEdge.label = 'Same-Origin & Cockpit';
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {
