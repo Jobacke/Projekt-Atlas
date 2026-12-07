@@ -1,4 +1,4 @@
-# Projekt-Atlas (`v1.1.0`)
+# Projekt-Atlas (`v1.1.1`)
 
 Interaktive **Dark-Cockpit Informations-Landkarte** im Whiteboard-Stil für alle eigenen Web-Apps (`*.vjbackhaus.de`), Mac-Hintergrunddienste, Apple-Kurzbefehle, Hardware/NFC-Projekte und geplante Ideen.
 

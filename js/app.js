@@ -403,6 +403,34 @@
       });
     }
 
+    if (curSchema < 17) {
+      [
+        'gesundheitscockpit',
+        'app-dashboard',
+        'projekt-atlas',
+        'remembers',
+        'nfc-sticker',
+        'moppedtagebuch',
+        'kurvenchronik',
+        'strava-analytics',
+        'freizeit-dashboard',
+        'entdeckungen',
+        'schichttagebuch',
+        'wissen-rd',
+        'fallsimulator',
+        'zna-navi'
+      ].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.techId = defNode.techId;
+          if (['kurvenchronik', 'freizeit-dashboard', 'entdeckungen', 'moppedtagebuch'].includes(id)) {
+            curNode.notes = defNode.notes;
+          }
+        }
+      });
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {
