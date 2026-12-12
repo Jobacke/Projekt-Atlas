@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.2';
-window.ATLAS_SCHEMA = 18;
+window.ATLAS_VERSION = '1.1.3';
+window.ATLAS_SCHEMA = 19;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.1.2 · Whiteboard PWA',
+      techId: 'v1.1.3 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -302,9 +302,9 @@ window.ATLAS_DEFAULT_DATA = {
       y: 556,
       summary: 'Übersicht aller Alexa-Sprachbefehle, SwitchBot-Szenen und 9 IR-Fernbedienungen (Hub 2 & Hub Mini) nach 7 Räumen.',
       trigger: 'Alexa-Sprachbefehle · SwitchBot Hub 2 & Hub Mini',
-      url: 'https://jobacke.github.io/smarthome-dashboard/',
+      url: 'https://smarthome.vjbackhaus.de/',
       repo: 'Jobacke/smarthome-dashboard',
-      techId: 'v1.0.1 · Obsidian Cockpit PWA',
+      techId: 'v1.0.2 · smarthome.vjbackhaus.de',
       shortcuts: [],
       notes: 'Räume: Wohnung insgesamt, Wohnzimmer (Hub 2), Wohlfühlzimmer (Hub Mini), Küche, Bad, Schlafzimmer, Balkon. Inkl. JSON-Backup (Mac ↔ iPhone).'
     },
