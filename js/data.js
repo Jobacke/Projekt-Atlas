@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.3';
-window.ATLAS_SCHEMA = 19;
+window.ATLAS_VERSION = '1.1.4';
+window.ATLAS_SCHEMA = 20;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -70,7 +70,7 @@ window.ATLAS_DEFAULT_DATA = {
     },
     {
       id: 'ideen-werkstatt',
-      title: 'Ideen-Werkstatt · Die 4 nächsten Projekte',
+      title: 'Ideen-Werkstatt · Die 3 nächsten Projekte',
       shortTitle: 'Ideen',
       icon: '✨',
       color: '#f472b6',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.1.3 · Whiteboard PWA',
+      techId: 'v1.1.4 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -437,14 +437,14 @@ window.ATLAS_DEFAULT_DATA = {
       type: 'webapp',
       status: 'active',
       x: 2546,
-      y: 156,
-      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), integrierte Same-Origin-Apps (Kurvenchronik & Wohin heute?), Ideen-Merkliste, Chronograph Pro + Stadionuhr & Aufgaben-Wechsler.',
+      y: 132,
+      summary: 'Zweites App-Dashboard für Freizeit & Touren: Live-Ausflugs-Lage (85579 Neubiberg), integrierte Same-Origin-Apps (Kurvenchronik, Wohin heute?, SmartHome) sowie Mein Sonntags-Kiosk, Ideen-Merkliste & Chronograph Pro.',
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.8.0 · freizeit.vjbackhaus.de',
+      techId: 'v1.8.8 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel & sauberer Safe-Area. Neu bis v1.8.0: Klick auf die Kachel „Ausflugs-Lage“ öffnet direkt den interaktiven 7-Tage-Wetterbericht; Spontane Ausflugsideen synchronisieren vollautomatisch alle 20s im Hintergrund (Mac ↔ iPhone) über Google Apps Script; hostet Kurvenchronik (/kurvenchronik/) und Wohin heute? (/entdecker/) direkt im App-Fenster.'
+      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel & sauberer Safe-Area. Neu in v1.8.8: Mein Sonntags-Kiosk (kiosk.vjbackhaus.de) als Freizeit-App mit Quick-Actions eingebunden; hostet zudem Kurvenchronik (/kurvenchronik/), Wohin heute? (/entdecker/) und SmartHome (/smarthome/).'
     },
     {
       id: 'entdeckungen',
@@ -454,7 +454,7 @@ window.ATLAS_DEFAULT_DATA = {
       type: 'webapp',
       status: 'active',
       x: 2546,
-      y: 424,
+      y: 330,
       summary: 'Spontan-Ausflugs-Glücksrad & „Nebel des Krieges“-Entdecker-Karte ab Neubiberg (oder GPS/Ortssuche) mit Zeit-Schieberegler (0,5–8 Std.), Mopped/Auto-, Fahrrad-, Fuß- & Bahn/ÖPNV-Profil, 7-Tage-Ausflugswetter & GPX-Route-Download.',
       trigger: '',
       url: 'https://entdeckung.vjbackhaus.de/',
@@ -462,6 +462,23 @@ window.ATLAS_DEFAULT_DATA = {
       techId: 'v1.3.0 · entdeckung.vjbackhaus.de',
       shortcuts: [],
       notes: 'Aus Ideen-Werkstatt Nr. 1 — auch direkt im Freizeit-Board (freizeit.vjbackhaus.de/entdecker/) integriert! Neu bis v1.3.0: Voll interaktiver 7-Tage-Ausflugs-Wetterbericht (fixierte 7-Tage-Leiste & klickbare Tage mit Tages-Hero, bestem 3h-Zeitfenster, stündlichem 24h-Verlauf inkl. Wind & dynamischer Ausflugs-Einschätzung), direkter ?weather=1-Deep-Link von der Freizeit-Board-Ausflugslage, Zeit-Schieberegler (0,5–8 Std.), Bahn/ÖPNV-Profil, OSRM-GPX-Download & Live-Update-Badge.'
+    },
+    {
+      id: 'sonntags-kiosk',
+      island: 'mopped-sport',
+      title: 'Mein Sonntags-Kiosk',
+      icon: '🗞️',
+      type: 'webapp',
+      status: 'active',
+      x: 2546,
+      y: 528,
+      summary: 'Werbefreies Rätsel- & Kopf-Fit-Pult im Freizeit-Board-Design: „Wo liegt das?“-Karte, „Wann war das?“-Zeitstrahl, Tages-Worträtsel, WhatsApp-Challenge-Link & Cloud-Sync.',
+      trigger: '',
+      url: 'https://kiosk.vjbackhaus.de/',
+      repo: 'Jobacke/Sonntagsquiz',
+      techId: 'v1.0.1 · kiosk.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Aus Ideen-Werkstatt Nr. 3 live umgesetzt! Native PWA im Spatial-Obsidian-&-Emerald-Glass-Stil mit 60 kuratierten Orten (stumme Esri-Karte), 65 historischen Meilensteinen, deutschem 5-Buchstaben-Worträtsel (QWERTZ), serverless WhatsApp-Herausforderungs-Link („Schlag meine Punkte!“) & optionalem Google-Apps-Script-Cloud-Sync.'
     },
 
     /* ===================== INSEL 4: RETTUNGSDIENST & WISSEN ===================== */
@@ -670,23 +687,6 @@ window.ATLAS_DEFAULT_DATA = {
       notes: 'Lässt sich perfekt mit den vorhandenen NFC-Stickern an Kellerboxen und Werkzeugschränken koppeln.'
     },
     {
-      id: 'idee-kiosk',
-      island: 'ideen-werkstatt',
-      title: '3. „Mein Sonntags-Kiosk“',
-      icon: '📰',
-      type: 'idea',
-      status: 'idea',
-      x: 2056,
-      y: 886,
-      summary: 'Werbefreies Rätsel- & Kopf-Fit-Pult: „Wo liegt das?“-Karte, „Wann war das?“, Tages-Worträtsel & Challenge-Link.',
-      trigger: '',
-      url: '',
-      repo: 'Geplant · Nr. 3',
-      techId: 'Idee · Kopf-Fit + Fun',
-      shortcuts: [],
-      notes: 'Mit WhatsApp-Herausforderungs-Link für Freunde & Familie („Schlag meine Punkte!“).'
-    },
-    {
       id: 'idee-genuss',
       island: 'ideen-werkstatt',
       title: '4. Genuss-Kompass & Einkehr-Atlas',
@@ -748,6 +748,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },
     { id: 'e-freizeit-kurvenchronik', from: 'freizeit-dashboard', to: 'kurvenchronik', label: 'Same-Origin PWA', kind: 'active' },
     { id: 'e-freizeit-entdeckungen', from: 'freizeit-dashboard', to: 'entdeckungen', label: 'Same-Origin & Cockpit', kind: 'active' },
+    { id: 'e-freizeit-kiosk', from: 'freizeit-dashboard', to: 'sonntags-kiosk', label: 'App-Start & Duell', kind: 'active' },
     { id: 'e-freizeit-mopped', from: 'freizeit-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
     { id: 'e-freizeit-strava', from: 'freizeit-dashboard', to: 'strava-analytics', label: 'App-Start', kind: 'active' },
     { id: 'e-mopped-kurvenchronik', from: 'moppedtagebuch', to: 'kurvenchronik', label: 'Cloud-Sync Telemetrie', kind: 'auto' },

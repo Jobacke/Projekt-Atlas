@@ -1,4 +1,4 @@
-const CACHE_NAME = 'projekt-atlas-v1.1.3';
+const CACHE_NAME = 'projekt-atlas-v1.1.4';
 const ASSETS = [
   './',
   './index.html',
