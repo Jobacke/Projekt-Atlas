@@ -1,6 +1,6 @@
 {
-  "version": "1.1.4",
+  "version": "1.1.5",
   "date": "2026-12-12",
   "name": "Projekt-Atlas",
-  "notes": "Mein Sonntags-Kiosk (v1.0.1 · kiosk.vjbackhaus.de) von Ideen-Werkstatt Nr. 3 live auf die Freizeit-Insel verschoben & mit Freizeit-Board (v1.8.8) verknüpft (Schema v20)"
+  "notes": "Mein Sonntags-Kiosk (v1.0.2) als Same-Origin PWA (/kiosk/) im Freizeit-Board (v1.8.9) aktualisiert (Schema v21)"
 }

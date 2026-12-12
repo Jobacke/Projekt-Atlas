@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.4';
-window.ATLAS_SCHEMA = 20;
+window.ATLAS_VERSION = '1.1.5';
+window.ATLAS_SCHEMA = 21;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.1.4 · Whiteboard PWA',
+      techId: 'v1.1.5 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -442,7 +442,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.8.8 · freizeit.vjbackhaus.de',
+      techId: 'v1.8.9 · freizeit.vjbackhaus.de',
       shortcuts: [],
       notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel & sauberer Safe-Area. Neu in v1.8.8: Mein Sonntags-Kiosk (kiosk.vjbackhaus.de) als Freizeit-App mit Quick-Actions eingebunden; hostet zudem Kurvenchronik (/kurvenchronik/), Wohin heute? (/entdecker/) und SmartHome (/smarthome/).'
     },
@@ -475,8 +475,8 @@ window.ATLAS_DEFAULT_DATA = {
       summary: 'Werbefreies Rätsel- & Kopf-Fit-Pult im Freizeit-Board-Design: „Wo liegt das?“-Karte, „Wann war das?“-Zeitstrahl, Tages-Worträtsel, WhatsApp-Challenge-Link & Cloud-Sync.',
       trigger: '',
       url: 'https://kiosk.vjbackhaus.de/',
-      repo: 'Jobacke/Sonntagsquiz',
-      techId: 'v1.0.1 · kiosk.vjbackhaus.de',
+      repo: 'Jobacke/Sonntagsquiz (+ /kiosk)',
+      techId: 'v1.0.2 · freizeit.vjbackhaus.de/kiosk',
       shortcuts: [],
       notes: 'Aus Ideen-Werkstatt Nr. 3 live umgesetzt! Native PWA im Spatial-Obsidian-&-Emerald-Glass-Stil mit 60 kuratierten Orten (stumme Esri-Karte), 65 historischen Meilensteinen, deutschem 5-Buchstaben-Worträtsel (QWERTZ), serverless WhatsApp-Herausforderungs-Link („Schlag meine Punkte!“) & optionalem Google-Apps-Script-Cloud-Sync.'
     },
@@ -748,7 +748,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-board-freizeit', from: 'app-dashboard', to: 'freizeit-dashboard', label: 'Board-Wechsler', kind: 'active' },
     { id: 'e-freizeit-kurvenchronik', from: 'freizeit-dashboard', to: 'kurvenchronik', label: 'Same-Origin PWA', kind: 'active' },
     { id: 'e-freizeit-entdeckungen', from: 'freizeit-dashboard', to: 'entdeckungen', label: 'Same-Origin & Cockpit', kind: 'active' },
-    { id: 'e-freizeit-kiosk', from: 'freizeit-dashboard', to: 'sonntags-kiosk', label: 'App-Start & Duell', kind: 'active' },
+    { id: 'e-freizeit-kiosk', from: 'freizeit-dashboard', to: 'sonntags-kiosk', label: 'Same-Origin PWA', kind: 'active' },
     { id: 'e-freizeit-mopped', from: 'freizeit-dashboard', to: 'moppedtagebuch', label: 'App-Start', kind: 'active' },
     { id: 'e-freizeit-strava', from: 'freizeit-dashboard', to: 'strava-analytics', label: 'App-Start', kind: 'active' },
     { id: 'e-mopped-kurvenchronik', from: 'moppedtagebuch', to: 'kurvenchronik', label: 'Cloud-Sync Telemetrie', kind: 'auto' },
