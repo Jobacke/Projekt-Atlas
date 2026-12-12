@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.1';
-window.ATLAS_SCHEMA = 17;
+window.ATLAS_VERSION = '1.1.2';
+window.ATLAS_SCHEMA = 18;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.1.1 · Whiteboard PWA',
+      techId: 'v1.1.2 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -290,6 +290,23 @@ window.ATLAS_DEFAULT_DATA = {
       techId: 'v1.1.0 · sticker.vjbackhaus.de',
       shortcuts: [],
       notes: 'Basis-Idee lässt sich später super mit dem Werkstatt-/Keller-Radar verknüpfen.'
+    },
+    {
+      id: 'smarthome-dashboard',
+      island: 'command-hub',
+      title: 'SmartHome Dashboard',
+      icon: '🏠',
+      type: 'webapp',
+      status: 'active',
+      x: 856,
+      y: 556,
+      summary: 'Übersicht aller Alexa-Sprachbefehle, SwitchBot-Szenen und 9 IR-Fernbedienungen (Hub 2 & Hub Mini) nach 7 Räumen.',
+      trigger: 'Alexa-Sprachbefehle · SwitchBot Hub 2 & Hub Mini',
+      url: 'https://jobacke.github.io/smarthome-dashboard/',
+      repo: 'Jobacke/smarthome-dashboard',
+      techId: 'v1.0.1 · Obsidian Cockpit PWA',
+      shortcuts: [],
+      notes: 'Räume: Wohnung insgesamt, Wohnzimmer (Hub 2), Wohlfühlzimmer (Hub Mini), Küche, Bad, Schlafzimmer, Balkon. Inkl. JSON-Backup (Mac ↔ iPhone).'
     },
 
     /* ===================== INSEL 3: MOPPED, RAD & SPORT ===================== */
@@ -717,6 +734,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-kballtag-board', from: 'kb-alltag', to: 'app-dashboard', label: '„Siri, Lage“', kind: 'auto' },
     { id: 'e-atlas-board', from: 'projekt-atlas', to: 'app-dashboard', label: 'Kachel / Übersicht', kind: 'active' },
     { id: 'e-board-remembers', from: 'app-dashboard', to: 'remembers', label: 'Schnell-Notiz', kind: 'active' },
+    { id: 'e-board-smarthome', from: 'app-dashboard', to: 'smarthome-dashboard', label: 'SmartHome-Übersicht', kind: 'active' },
 
     /* Cross-Island -> Command Hub */
     { id: 'e-board-cockpit', from: 'app-dashboard', to: 'gesundheitscockpit', label: 'App-Start', kind: 'active' },
