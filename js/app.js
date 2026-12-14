@@ -431,6 +431,49 @@
       });
     }
 
+    if (curSchema < 22) {
+      const mb = parsed.islands.find((i) => i.id === 'mac-bruecken');
+      if (mb) mb.h = Math.max(mb.h || 796, 982);
+
+      // Falls älterer lokaler Stand: fehlende Karten & Verbindungen sauber ergänzen
+      ['smarthome-dashboard', 'sonntags-kiosk', 'mopped-video-autopilot'].forEach((id) => {
+        if (!parsed.nodes.some((n) => n.id === id)) {
+          const defNode = defaults.nodes.find((n) => n.id === id);
+          if (defNode) parsed.nodes.push(defNode);
+        }
+      });
+      parsed.nodes = parsed.nodes.filter((n) => n.id !== 'idee-kiosk');
+
+      [
+        'projekt-atlas',
+        'moppedtagebuch',
+        'kurvenchronik',
+        'freizeit-dashboard',
+        'sonntags-kiosk',
+        'smarthome-dashboard',
+        'mopped-video-autopilot'
+      ].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.title = defNode.title;
+          curNode.url = defNode.url;
+          curNode.repo = defNode.repo;
+          curNode.techId = defNode.techId;
+          curNode.summary = defNode.summary;
+          curNode.trigger = defNode.trigger;
+          curNode.notes = defNode.notes;
+        }
+      });
+
+      ['e-board-smarthome', 'e-freizeit-kiosk', 'e-video-autopilot-mopped'].forEach((edgeId) => {
+        if (!parsed.edges.some((e) => e.id === edgeId)) {
+          const defEdge = defaults.edges.find((e) => e.id === edgeId);
+          if (defEdge) parsed.edges.push(defEdge);
+        }
+      });
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {

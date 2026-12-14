@@ -1,6 +1,6 @@
 {
-  "version": "1.1.5",
-  "date": "2026-12-12",
+  "version": "1.1.6",
+  "date": "2026-12-14",
   "name": "Projekt-Atlas",
-  "notes": "Mein Sonntags-Kiosk (v1.0.2) als Same-Origin PWA (/kiosk/) im Freizeit-Board (v1.8.9) aktualisiert (Schema v21)"
+  "notes": "Moppedtagebuch v2.8.1 (3D-Showroom, Touren-Galerie & Video-Zuordnung), neuer Mac-Dienst Mopped-Video-Autopilot (DJI) inkl. Cloud-Duplikatschutz sowie Freizeit-Board v1.8.10 / Kurvenchronik v1.8.2 / Sonntags-Kiosk v1.0.3 (Schema v22)"
 }

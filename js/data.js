@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.5';
-window.ATLAS_SCHEMA = 21;
+window.ATLAS_VERSION = '1.1.6';
+window.ATLAS_SCHEMA = 22;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -66,7 +66,7 @@ window.ATLAS_DEFAULT_DATA = {
       x: 1140,
       y: 820,
       w: 360,
-      h: 796
+      h: 982
     },
     {
       id: 'ideen-werkstatt',
@@ -253,7 +253,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.1.5 · Whiteboard PWA',
+      techId: 'v1.1.6 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -319,13 +319,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'active',
       x: 1914,
       y: 132,
-      summary: 'Tourenbuch, Kilometerstand & Tanken, Service/HU-AU-Übersicht sowie Firestore-Cloud-Quelle für die Kurvenchronik.',
+      summary: 'Tourenbuch, Kilometerstand & Tanken, Service/HU-AU, 3D-Showroom (Versys 1000 SE), Touren-Galerie mit automatischer Video-Zuordnung & Firestore-Quelle für die Kurvenchronik.',
       trigger: '',
       url: 'https://tagebuch.vjbackhaus.de/',
       repo: 'Jobacke/Moppedtagebuch',
-      techId: 'v2.6.0 · tagebuch.vjbackhaus.de',
+      techId: 'v2.8.1 · tagebuch.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schnelllinks: ?quick=1 (KM & Tanken) und /service (Service & HU/AU). Liefert Live-Touren & Telemetrie (inkl. accX) per Apps-Script/JSONP-Cloud-Sync direkt in die Kurvenchronik und synchronisiert zusätzlich die Ausflugsideen des Freizeit-Boards.'
+      notes: 'Schnelllinks: ?quick=1 (KM & Tanken), /service (Service & HU/AU), /showroom (3D-Showroom) & /gallery (Touren-Galerie). Neu bis v2.8.1: Interaktiver 3D-Showroom der Versys 1000 SE, Touren-Galerie direkt im Touren-Reiter mit automatischer & manueller Video-/Foto-Zuordnung per Zeitstempel (Tab „Medien“ + Strecken-Sprung), exakte Rückkehr-Position beim Zurück-Klick aus Tour-Details sowie vollautomatischer Mac-DJI-Video-Autopilot.'
     },
     {
       id: 'kb-mopped',
@@ -391,7 +391,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/kurvenchronik/',
       repo: 'Jobacke/Freizeit-Dashboard (/kurvenchronik)',
-      techId: 'v1.8.0 · freizeit.vjbackhaus.de/kurvenchronik',
+      techId: 'v1.8.2 · freizeit.vjbackhaus.de/kurvenchronik',
       shortcuts: [],
       notes: 'Integriert im Freizeit-Board ohne Browser-Wechsel (Mac-App & iPhone-PWA). Features bis v1.8.0: Hochdetaillierter 3D-Scan der Kawasaki Versys 1000 SE (1,05 MB GLB, Cache-First & Preload), iPhone-Bottom-Tab-Bar, 3D-Vollbild-Showroom mit 4 animierten 1-Tap-Presets, fixierte kompakte Replay-Leiste (einmaliger Durchlauf, 0,05×–10× Tempo), globaler Fokus-Modus (Alle/Schräglage/Tempo/Brems-Gas) + Streckenfarbe mit Legende, GPS-Physik-Fallback für Längs-G, 6 Live-Filter, Coach mit Real-Telemetrie A/B-Vergleich, OSRM-Trainingsrouten-Planer & TomTom-GPX-Export.'
     },
@@ -442,9 +442,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.8.9 · freizeit.vjbackhaus.de',
+      techId: 'v1.8.10 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel & sauberer Safe-Area. Neu in v1.8.8: Mein Sonntags-Kiosk (kiosk.vjbackhaus.de) als Freizeit-App mit Quick-Actions eingebunden; hostet zudem Kurvenchronik (/kurvenchronik/), Wohin heute? (/entdecker/) und SmartHome (/smarthome/).'
+      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel & sauberer Safe-Area. Neu bis v1.8.10: Mein Sonntags-Kiosk (/kiosk/, v1.0.3 mit Cloud-Sync & Familien-Bestenliste) als Same-Origin-PWA eingebunden; hostet zudem Kurvenchronik (/kurvenchronik/), Wohin heute? (/entdecker/) und SmartHome (/smarthome/).'
     },
     {
       id: 'entdeckungen',
@@ -476,9 +476,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://kiosk.vjbackhaus.de/',
       repo: 'Jobacke/Sonntagsquiz (+ /kiosk)',
-      techId: 'v1.0.2 · freizeit.vjbackhaus.de/kiosk',
+      techId: 'v1.0.3 · freizeit.vjbackhaus.de/kiosk',
       shortcuts: [],
-      notes: 'Aus Ideen-Werkstatt Nr. 3 live umgesetzt! Native PWA im Spatial-Obsidian-&-Emerald-Glass-Stil mit 60 kuratierten Orten (stumme Esri-Karte), 65 historischen Meilensteinen, deutschem 5-Buchstaben-Worträtsel (QWERTZ), serverless WhatsApp-Herausforderungs-Link („Schlag meine Punkte!“) & optionalem Google-Apps-Script-Cloud-Sync.'
+      notes: 'Aus Ideen-Werkstatt Nr. 3 live umgesetzt! Native PWA im Spatial-Obsidian-&-Emerald-Glass-Stil mit 60 kuratierten Orten (stumme Esri-Karte), 65 historischen Meilensteinen, deutschem 5-Buchstaben-Worträtsel (QWERTZ), serverless WhatsApp-Herausforderungs-Link („Schlag meine Punkte!“) & vorkonfiguriertem Google-Apps-Script-Cloud-Sync inkl. Familien-Bestenliste.'
     },
 
     /* ===================== INSEL 4: RETTUNGSDIENST & WISSEN ===================== */
@@ -667,6 +667,23 @@ window.ATLAS_DEFAULT_DATA = {
       shortcuts: [],
       notes: 'Swift/AppKit-NSPanel im Braun-/Dieter-Rams-Studio-Design (warmes Papierweiß, rote Uhrzeit, grüne Sekunden, laufende Stoppuhr in hellem Alu-Silber): frei verschieb- & skalierbar, 1-Klick-Umschalter Kompakt ↔ Große Ziffern (Beide / Uhr / Stoppuhr), Rundenprotokoll, Deckkraft, Pin, Menüleisten-Timer & 2-Wege-Sync (localhost:47821).'
     },
+    {
+      id: 'mopped-video-autopilot',
+      island: 'mac-bruecken',
+      title: 'Mopped-Video-Autopilot (DJI)',
+      icon: '🎬',
+      type: 'daemon',
+      status: 'auto',
+      x: 1183,
+      y: 1626,
+      summary: 'Überwacht iCloud Drive → Mopped-Video-Eingang, komprimiert DJI-Videos per Apple Hardware auf 1080p Full-HD, erzeugt Vorschaubilder & lädt sie mit Cloud-Duplikatschutz ins Moppedtagebuch.',
+      trigger: 'Automatisch bei neuen Dateien + alle 5 Min. (LaunchAgent)',
+      url: '',
+      repo: '~/Mopped-Video-Autopilot/autopilot.mjs',
+      techId: 'de.vjbackhaus.mopped-video-autopilot',
+      shortcuts: [],
+      notes: 'Unterordner im Eingangsordner werden automatisch als Album übernommen; Aufnahmedatum wird direkt aus dem DJI-Dateinamen gelesen. Cloud-Vorabprüfung verhindert Doppel-Uploads auch nach Leeren von „Erledigt/“. Sofort-Sync & Anmeldung über Jetzt-Synchronisieren.command / Anmelden.command.'
+    },
 
     /* ===================== INSEL 6: IDEEN-WERKSTATT (4 NÄCHSTE PROJEKTE) ===================== */
     {
@@ -755,6 +772,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-kbmopped-kurvenchronik', from: 'kb-mopped', to: 'kurvenchronik', label: 'GPX / RideLink', kind: 'auto' },
     { id: 'e-entdeckungen-mopped', from: 'entdeckungen', to: 'moppedtagebuch', label: 'Spontan-Touren', kind: 'active' },
     { id: 'e-kbmopped-tagebuch', from: 'kb-mopped', to: 'moppedtagebuch', label: 'RideLink Auto', kind: 'auto' },
+    { id: 'e-video-autopilot-mopped', from: 'mopped-video-autopilot', to: 'moppedtagebuch', label: 'DJI 1080p Auto-Upload', kind: 'auto' },
     { id: 'e-kbzwift-strava', from: 'kb-zwift', to: 'strava-analytics', label: 'Training & Fokus', kind: 'active' },
 
     /* Rettungsdienst */
