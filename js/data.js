@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.6';
-window.ATLAS_SCHEMA = 22;
+window.ATLAS_VERSION = '1.1.7';
+window.ATLAS_SCHEMA = 23;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -41,7 +41,7 @@ window.ATLAS_DEFAULT_DATA = {
       marker: 'arrowGold',
       x: 1880,
       y: 80,
-      w: 980,
+      w: 1296,
       h: 660
     },
     {
@@ -480,6 +480,23 @@ window.ATLAS_DEFAULT_DATA = {
       shortcuts: [],
       notes: 'Aus Ideen-Werkstatt Nr. 3 live umgesetzt! Native PWA im Spatial-Obsidian-&-Emerald-Glass-Stil mit 60 kuratierten Orten (stumme Esri-Karte), 65 historischen Meilensteinen, deutschem 5-Buchstaben-Worträtsel (QWERTZ), serverless WhatsApp-Herausforderungs-Link („Schlag meine Punkte!“) & vorkonfiguriertem Google-Apps-Script-Cloud-Sync inkl. Familien-Bestenliste.'
     },
+    {
+      id: 'rennrad-chronik',
+      island: 'mopped-sport',
+      title: 'Rennrad-Chronik (Parameter-Auswertung)',
+      icon: '⚙️',
+      type: 'webapp',
+      status: 'active',
+      x: 2862,
+      y: 330,
+      summary: 'Kurvenchronik-inspirierte Parameter- & Statistik-App für alle Strava-Rennrad- & Zwift-Fahrten: Kurbelumdrehungen (pro Training/Tag/Woche/Monat/Jahr), Kadenz, Watt, Drehmoment, Puls, Herzschläge, Tempo, Korrelationen, Bestwerte & CSV-Export.',
+      trigger: '',
+      url: 'https://zwift.vjbackhaus.de/',
+      repo: 'Jobacke/zwift-chronik',
+      techId: 'v1.0.1 · zwift.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Reine Parameter- und Datenchronik ohne Trainingsplan-Coaching. Einheitliches Anthrazit-Kupfer-App-Icon, automatisierte Versionsprüfung (/version.json + UpdateBanner), Strava-OAuth2 (Client ID 290793), JSON-Import, Indoor-vs.-Outdoor-Vergleich & Excel-CSV-Export.'
+    },
 
     /* ===================== INSEL 4: RETTUNGSDIENST & WISSEN ===================== */
     {
@@ -774,6 +791,8 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-kbmopped-tagebuch', from: 'kb-mopped', to: 'moppedtagebuch', label: 'RideLink Auto', kind: 'auto' },
     { id: 'e-video-autopilot-mopped', from: 'mopped-video-autopilot', to: 'moppedtagebuch', label: 'DJI 1080p Auto-Upload', kind: 'auto' },
     { id: 'e-kbzwift-strava', from: 'kb-zwift', to: 'strava-analytics', label: 'Training & Fokus', kind: 'active' },
+    { id: 'e-strava-rennrad-chronik', from: 'strava-analytics', to: 'rennrad-chronik', label: 'Strava-Daten', kind: 'auto' },
+    { id: 'e-freizeit-rennrad-chronik', from: 'freizeit-dashboard', to: 'rennrad-chronik', label: 'App-Start', kind: 'active' },
 
     /* Rettungsdienst */
     { id: 'e-autopilot-schicht', from: 'schichttagebuch-autopilot', to: 'schichttagebuch', label: 'CareMan Sync', kind: 'auto' },
