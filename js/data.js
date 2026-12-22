@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.7';
-window.ATLAS_SCHEMA = 23;
+window.ATLAS_VERSION = '1.1.8';
+window.ATLAS_SCHEMA = 24;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -481,6 +481,23 @@ window.ATLAS_DEFAULT_DATA = {
       notes: 'Aus Ideen-Werkstatt Nr. 3 live umgesetzt! Native PWA im Spatial-Obsidian-&-Emerald-Glass-Stil mit 60 kuratierten Orten (stumme Esri-Karte), 65 historischen Meilensteinen, deutschem 5-Buchstaben-Worträtsel (QWERTZ), serverless WhatsApp-Herausforderungs-Link („Schlag meine Punkte!“) & vorkonfiguriertem Google-Apps-Script-Cloud-Sync inkl. Familien-Bestenliste.'
     },
     {
+      id: 'apexroute',
+      island: 'mopped-sport',
+      title: 'ApexRoute (Routenplaner)',
+      icon: '🗺️',
+      type: 'webapp',
+      status: 'active',
+      x: 2862,
+      y: 132,
+      summary: 'Präziser Routenplaner für Rennrad, Motorrad & Auto mit Live-Baustellen-/Sperrungs-Check (Autobahn.de, OSM Overpass, optional TomTom), 1-Klick-Umleitungen, Höhenprofil, GPX/TCX/FIT-Export, Wahoo ELEMNT Sync & Firebase Cloud-Sync mit Google-Login.',
+      trigger: '',
+      url: 'https://routing.vjbackhaus.de/',
+      repo: 'Jobacke/Routing',
+      techId: 'v1.1.0 · routing.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Einheitliches Anthrazit-Kupfer-App-Icon. BRouter/ORS/OSRM-Routing mit No-Go-Sperrzonen, 5 Kartenstilen (CyclOSM, Standard, Topo, Dark, Satellit), Steigungs-Farbcodierung, QR-Code-iPhone-Transfer für Wahoo ELEMNT App, Direktlinks zu Google/Apple Maps & Kurviger sowie Firebase Firestore Cloud-Sync (users/{uid}/routes) geschützt per Google-Login.'
+    },
+    {
       id: 'rennrad-chronik',
       island: 'mopped-sport',
       title: 'Rennrad-Chronik (Parameter-Auswertung)',
@@ -793,6 +810,8 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-kbzwift-strava', from: 'kb-zwift', to: 'strava-analytics', label: 'Training & Fokus', kind: 'active' },
     { id: 'e-strava-rennrad-chronik', from: 'strava-analytics', to: 'rennrad-chronik', label: 'Strava-Daten', kind: 'auto' },
     { id: 'e-freizeit-rennrad-chronik', from: 'freizeit-dashboard', to: 'rennrad-chronik', label: 'App-Start', kind: 'active' },
+    { id: 'e-freizeit-apexroute', from: 'freizeit-dashboard', to: 'apexroute', label: 'Routenplanung', kind: 'active' },
+    { id: 'e-apexroute-kb-routen', from: 'apexroute', to: 'kb-blitzer-routen', label: 'GPX / FIT / Wahoo', kind: 'active' },
 
     /* Rettungsdienst */
     { id: 'e-autopilot-schicht', from: 'schichttagebuch-autopilot', to: 'schichttagebuch', label: 'CareMan Sync', kind: 'auto' },
