@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.2.0';
-window.ATLAS_SCHEMA = 25;
+window.ATLAS_VERSION = '1.3.0';
+window.ATLAS_SCHEMA = 26;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -78,18 +78,18 @@ window.ATLAS_DEFAULT_DATA = {
       x: 80,
       y: 1500,
       w: 980,
-      h: 420
+      h: 610
     },
     {
       id: 'ideen-werkstatt',
-      title: 'Ideen-Werkstatt · Nächste Projekte',
+      title: 'Ideen-Werkstatt · Die 3 nächsten Projekte',
       shortTitle: 'Ideen',
       icon: '✨',
       color: '#f472b6',
       marker: 'arrowPink',
       x: 1580,
       y: 820,
-      w: 1296,
+      w: 960,
       h: 610
     }
   ],
@@ -265,7 +265,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.2.0 · Whiteboard PWA',
+      techId: 'v1.3.0 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -745,9 +745,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://welt.vjbackhaus.de/',
       repo: 'Jobacke/Welt-Dashboard',
-      techId: 'v1.2.1 · welt.vjbackhaus.de',
+      techId: 'v1.3.0 · welt.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Eigene native macOS-App (~/Applications/Welt-Board.app + weltboard://) direkt über das 4. Icon in der Mac-Menüleiste (BoardDockBar v1.3.0) startbar. Hostet den Live-3D-Globus (/globus/) nativ als Same-Origin-PWA und startet Himmel-Radar im Vollbild-Cockpit.'
+      notes: 'Eigene native macOS-App (~/Applications/Welt-Board.app + weltboard://) direkt über das 4. Icon in der Mac-Menüleiste (BoardDockBar v1.3.0) startbar. Hostet Live-3D-Globus (/globus/) & Zeitreise-Jukebox (/jukebox/) nativ als Same-Origin-PWAs und startet Himmel-Radar im Vollbild-Cockpit.'
     },
     {
       id: 'himmel-radar',
@@ -782,6 +782,23 @@ window.ATLAS_DEFAULT_DATA = {
       techId: 'v1.2.0 · welt.vjbackhaus.de/globus',
       shortcuts: [],
       notes: 'Beinhaltet alle Dienstreisen (Cyan) & Privatreisen (Gold, inkl. automatisch analysierter Moppedtagebuch-Ziele 2025/26), ⚡ Schnell-Nachtrag (auch mehrere Orte per Komma), separate übersichtliche Vollbild-Reiseliste (📋 Liste) mit Sortierung & smarte 3D-Label-Entzerrung.'
+    },
+    {
+      id: 'zeitreise-jukebox',
+      island: 'welt-kosmos',
+      title: 'Zeitreise-Jukebox (1950–2026)',
+      icon: '📻',
+      type: 'webapp',
+      status: 'active',
+      x: 116,
+      y: 1764,
+      summary: 'Retro-Radio mit beleuchteter Frequenz-Skala & Jahres-Drehregler (1950–2026): Damals-vs.-Heute-Vergleiche für Benzin, Wiesn-Maß, Brot, VW & Arbeitsminuten, Kaufkraft-Rechner, Nr.-1-Hits & Zeitkapsel.',
+      trigger: '',
+      url: 'https://welt.vjbackhaus.de/jukebox/',
+      repo: 'Jobacke/Welt-Dashboard (/jukebox)',
+      techId: 'v1.0.0 · welt.vjbackhaus.de/jukebox',
+      shortcuts: [],
+      notes: 'Aus Ideen-Werkstatt live umgesetzt! 77 kuratierte Jahre (1950–2026) mit echtem DM→€-Vergleich, VPI-Kaufkraft-Zeitmaschine, persönlichem Geburtsjahr-Alter, YouTube/Apple-Music/Spotify-Direktsuche & Web-Audio-Tuner-Klick.'
     },
 
     /* ===================== INSEL 7: IDEEN-WERKSTATT ===================== */
@@ -820,65 +837,14 @@ window.ATLAS_DEFAULT_DATA = {
       notes: 'Eigene Tags wie „Mopped-Parkplatz“, „Kuchen 10/10“, „Sonnenterrasse“.'
     },
     {
-      id: 'idee-zeitreise-lupe',
-      island: 'ideen-werkstatt',
-      title: 'Zeitreise-Lupe (Damals & Heute)',
-      icon: '🕰️',
-      type: 'idea',
-      status: 'idea',
-      x: 2056,
-      y: 886,
-      summary: 'Historische bayerische Karten (1850) vs. heutige Satellitenbilder per magischem Vorhang-Schieber & Röntgen-Lupe.',
-      trigger: '',
-      url: '',
-      repo: 'Geplant · Welt-Board',
-      techId: 'Idee · Karten + Geschichte',
-      shortcuts: [],
-      notes: 'Vorgemerkt als nächstes Modul im Welt-Board.'
-    },
-    {
-      id: 'idee-jukebox',
-      island: 'ideen-werkstatt',
-      title: 'Die Zeitreise-Jukebox',
-      icon: '📻',
-      type: 'idea',
-      status: 'idea',
-      x: 2056,
-      y: 1134,
-      summary: 'Retro-Radio mit Jahres-Drehregler (1950–heute): Nr.-1-Hits, damalige Preise, Kuriositäten & Geburtstags-Zeitreise.',
-      trigger: '',
-      url: '',
-      repo: 'Geplant · Welt-Board',
-      techId: 'Idee · Nostalgie + Fun',
-      shortcuts: [],
-      notes: 'Ultimativer Gesprächsstarter für Stammtisch, Gäste und Familienfeiern.'
-    },
-    {
-      id: 'idee-klang-cockpit',
-      island: 'ideen-werkstatt',
-      title: 'Analoges Klang-Cockpit',
-      icon: '🎛️',
-      type: 'idea',
-      status: 'idea',
-      x: 2432,
-      y: 886,
-      summary: 'Haptisches Retro-Mischpult mit VU-Metern: Kaminfeuer, Regen, Alpenbach, Nachtzug & Fokus-Klänge live gemischt.',
-      trigger: '',
-      url: '',
-      repo: 'Geplant · Welt-Board',
-      techId: 'Idee · Audio + Atmosphäre',
-      shortcuts: [],
-      notes: 'Vorgemerkt im Welt-Board.'
-    },
-    {
       id: 'idee-werkbank-3d',
       island: 'ideen-werkstatt',
       title: 'Hologramm-3D-Werkbank',
       icon: '🔬',
       type: 'idea',
       status: 'idea',
-      x: 2432,
-      y: 1134,
+      x: 2056,
+      y: 886,
       summary: 'Interaktiver 3D-Schaukasten für .stl/.glb-Modelle mit Live-Schnitt-Ebene, Maß-Telemetrie & Carbon/Alu/Hologramm-Look.',
       trigger: '',
       url: '',
@@ -941,6 +907,7 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-dock-welt', from: 'board-dock-bar', to: 'welt-board', label: 'Mac-Menüleiste', kind: 'auto' },
     { id: 'e-welt-radar', from: 'welt-board', to: 'himmel-radar', label: 'Live-Cockpit', kind: 'active' },
     { id: 'e-welt-globus', from: 'welt-board', to: 'live-3d-globus', label: 'Same-Origin PWA', kind: 'active' },
+    { id: 'e-welt-jukebox', from: 'welt-board', to: 'zeitreise-jukebox', label: 'Same-Origin PWA', kind: 'active' },
     { id: 'e-mopped-globus', from: 'moppedtagebuch', to: 'live-3d-globus', label: 'Reiseziele-Analyse', kind: 'auto' },
 
     /* Geplante Ideen-Verbindungen */

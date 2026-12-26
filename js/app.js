@@ -535,6 +535,43 @@
       });
     }
 
+    if (curSchema < 26) {
+      // Zeitreise-Jukebox live auf Insel welt-kosmos; Zeitreise-Lupe & Klang-Cockpit entfernt
+      const wk26 = parsed.islands.find((i) => i.id === 'welt-kosmos');
+      if (wk26) wk26.h = Math.max(wk26.h || 420, 610);
+      const iw26 = parsed.islands.find((i) => i.id === 'ideen-werkstatt');
+      if (iw26) {
+        iw26.title = 'Ideen-Werkstatt · Die 3 nächsten Projekte';
+        iw26.w = 960;
+      }
+
+      parsed.nodes = parsed.nodes.filter((n) => !['idee-zeitreise-lupe', 'idee-klang-cockpit', 'idee-jukebox'].includes(n.id));
+      parsed.edges = parsed.edges.filter((e) => !['idee-zeitreise-lupe', 'idee-klang-cockpit', 'idee-jukebox'].includes(e.from) && !['idee-zeitreise-lupe', 'idee-klang-cockpit', 'idee-jukebox'].includes(e.to));
+
+      if (!parsed.nodes.some((n) => n.id === 'zeitreise-jukebox')) {
+        const defJuke = defaults.nodes.find((n) => n.id === 'zeitreise-jukebox');
+        if (defJuke) parsed.nodes.push(defJuke);
+      }
+
+      ['welt-board', 'projekt-atlas', 'idee-werkbank-3d'].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.techId = defNode.techId;
+          curNode.notes = defNode.notes;
+          if (id === 'idee-werkbank-3d') {
+            curNode.x = defNode.x;
+            curNode.y = defNode.y;
+          }
+        }
+      });
+
+      if (!parsed.edges.some((e) => e.id === 'e-welt-jukebox')) {
+        const defEdge = defaults.edges.find((e) => e.id === 'e-welt-jukebox');
+        if (defEdge) parsed.edges.push(defEdge);
+      }
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {
