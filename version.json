@@ -1,6 +1,6 @@
 {
-  "version": "1.1.8",
-  "date": "2026-12-22",
+  "version": "1.2.0",
+  "date": "2026-12-26",
   "name": "Projekt-Atlas",
-  "notes": "Neue Web-App ApexRoute v1.1.0 (routing.vjbackhaus.de, Jobacke/Routing) für Rennrad-, Motorrad- & Auto-Routenplanung mit Baustellen-Check, Wahoo ELEMNT & Firebase Google-Login auf der Insel Freizeit & Sport ergänzt (Schema v24)"
+  "notes": "Neue 7. Insel „Welt, Himmel & Staunen“ mit Welt-Board (v1.2.1 + Mac-App), Himmel-Radar (v1.0.11 + Vercel API), Live-3D-Globus (v1.2.0), BoardDockBar (v1.3.0) & allen neuen Ideen ergänzt (Schema v25)"
 }

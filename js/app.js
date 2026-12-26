@@ -474,6 +474,67 @@
       });
     }
 
+    if (curSchema < 25) {
+      // Neue 7. Insel: Welt, Himmel & Staunen + aktualisierte Ideen-Werkstatt
+      if (!parsed.islands.some((i) => i.id === 'welt-kosmos')) {
+        const defIsl = defaults.islands.find((i) => i.id === 'welt-kosmos');
+        if (defIsl) parsed.islands.push(defIsl);
+      }
+      const iw25 = parsed.islands.find((i) => i.id === 'ideen-werkstatt');
+      if (iw25) {
+        iw25.title = 'Ideen-Werkstatt · Nächste Projekte';
+        iw25.w = Math.max(iw25.w || 960, 1296);
+      }
+
+      [
+        'welt-board',
+        'himmel-radar',
+        'live-3d-globus',
+        'idee-zeitreise-lupe',
+        'idee-klang-cockpit',
+        'idee-werkbank-3d'
+      ].forEach((id) => {
+        if (!parsed.nodes.some((n) => n.id === id)) {
+          const defNode = defaults.nodes.find((n) => n.id === id);
+          if (defNode) parsed.nodes.push(defNode);
+        }
+      });
+
+      [
+        'app-dashboard',
+        'freizeit-dashboard',
+        'board-dock-bar',
+        'projekt-atlas',
+        'idee-werkstatt',
+        'idee-genuss',
+        'idee-jukebox'
+      ].forEach((id) => {
+        const defNode = defaults.nodes.find((n) => n.id === id);
+        const curNode = parsed.nodes.find((n) => n.id === id);
+        if (curNode && defNode) {
+          curNode.title = defNode.title;
+          curNode.techId = defNode.techId;
+          curNode.summary = defNode.summary;
+          curNode.notes = defNode.notes;
+          curNode.repo = defNode.repo;
+        }
+      });
+
+      [
+        'e-board-welt',
+        'e-freizeit-welt',
+        'e-dock-welt',
+        'e-welt-radar',
+        'e-welt-globus',
+        'e-mopped-globus'
+      ].forEach((edgeId) => {
+        if (!parsed.edges.some((e) => e.id === edgeId)) {
+          const defEdge = defaults.edges.find((e) => e.id === edgeId);
+          if (defEdge) parsed.edges.push(defEdge);
+        }
+      });
+    }
+
     parsed.schema = window.ATLAS_SCHEMA;
     parsed.version = window.ATLAS_VERSION;
     try {

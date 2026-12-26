@@ -3,8 +3,8 @@
    Vollständige Bestandsaufnahme aller Web-Apps, Mac-Dienste, Kurzbefehle & Ideen
    ========================================================================== */
 
-window.ATLAS_VERSION = '1.1.8';
-window.ATLAS_SCHEMA = 24;
+window.ATLAS_VERSION = '1.2.0';
+window.ATLAS_SCHEMA = 25;
 
 window.ATLAS_DEFAULT_DATA = {
   islands: [
@@ -69,15 +69,27 @@ window.ATLAS_DEFAULT_DATA = {
       h: 982
     },
     {
+      id: 'welt-kosmos',
+      title: 'Welt, Himmel & Staunen',
+      shortTitle: 'Welt & Himmel',
+      icon: '🌍',
+      color: '#38bdf8',
+      marker: 'arrowCyan',
+      x: 80,
+      y: 1500,
+      w: 980,
+      h: 420
+    },
+    {
       id: 'ideen-werkstatt',
-      title: 'Ideen-Werkstatt · Die 3 nächsten Projekte',
+      title: 'Ideen-Werkstatt · Nächste Projekte',
       shortTitle: 'Ideen',
       icon: '✨',
       color: '#f472b6',
       marker: 'arrowPink',
       x: 1580,
       y: 820,
-      w: 960,
+      w: 1296,
       h: 610
     }
   ],
@@ -236,9 +248,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://aufgaben.vjbackhaus.de/',
       repo: 'Jobacke/Aufgaben-Dashboard',
-      techId: 'v3.4.0 · aufgaben.vjbackhaus.de',
+      techId: 'v3.4.2 · aufgaben.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems mit eigener nativer macOS-App (~/Applications/Aufgaben-Board.app + aufgabenboard://). Nahtloser App-Wechsel zu Freizeit-Board.app (freizeitboard://) sowie iOS-PWA-Vollbild-Wechsel ohne Safari-Overlay (X) & sauberer Safe-Area, 2-Zeilen-Kopfzeile am iPhone, Chronograph Pro Stoppuhr & schwebende Stadionuhr (2-Wege-Sync :47821).'
+      notes: 'Herzstück des Aufgaben-/Alltags-Ökosystems mit eigener nativer macOS-App (~/Applications/Aufgaben-Board.app + aufgabenboard://). Nahtloser 3-Board-Wechsel zu Freizeit-Board & Welt-Board (eigene 50/50-Zeile am iPhone), Chronograph Pro Stoppuhr & schwebende Stadionuhr (2-Wege-Sync :47821).'
     },
     {
       id: 'projekt-atlas',
@@ -253,7 +265,7 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://atlas.vjbackhaus.de/',
       repo: 'Jobacke/Projekt-Atlas',
-      techId: 'v1.1.6 · Whiteboard PWA',
+      techId: 'v1.2.0 · Whiteboard PWA',
       shortcuts: [],
       notes: 'Frei editierbar (Karten verschieben, neue Karten & Verbindungen anlegen) mit JSON-Sicherung für Mac & iPhone.'
     },
@@ -442,9 +454,9 @@ window.ATLAS_DEFAULT_DATA = {
       trigger: '',
       url: 'https://freizeit.vjbackhaus.de/',
       repo: 'Jobacke/Freizeit-Dashboard',
-      techId: 'v1.8.10 · freizeit.vjbackhaus.de',
+      techId: 'v1.8.47 · freizeit.vjbackhaus.de',
       shortcuts: [],
-      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), iOS-PWA-Vollbild-Wechsel & sauberer Safe-Area. Neu bis v1.8.10: Mein Sonntags-Kiosk (/kiosk/, v1.0.3 mit Cloud-Sync & Familien-Bestenliste) als Same-Origin-PWA eingebunden; hostet zudem Kurvenchronik (/kurvenchronik/), Wohin heute? (/entdecker/) und SmartHome (/smarthome/).'
+      notes: 'Schwester-Board zu aufgaben.vjbackhaus.de & welt.vjbackhaus.de mit eigener nativer macOS-App (~/Applications/Freizeit-Board.app + freizeitboard://), 3-Zeilen-iPhone-Header mit Aufgaben/Welt-Wechsler & sauberer Safe-Area. Hostet Kurvenchronik (/kurvenchronik/), Wohin heute? (/entdecker/), Mein Sonntags-Kiosk (/kiosk/) und SmartHome (/smarthome/).'
     },
     {
       id: 'entdeckungen',
@@ -642,13 +654,13 @@ window.ATLAS_DEFAULT_DATA = {
       status: 'auto',
       x: 1183,
       y: 882,
-      summary: 'Eigene Mac-Menüleisten-Icons für Dock, Aufgaben-Board & Freizeit-Board direkt neben dem Kameraausschnitt (sowie auf externen Monitoren).',
+      summary: 'Eigene Mac-Menüleisten-Icons für Dock, Aufgaben-Board, Freizeit-Board & Welt-Board direkt neben dem Kameraausschnitt (sowie auf externen Monitoren).',
       trigger: 'Automatisch beim Mac-Login (RunAtLoad)',
       url: '',
       repo: 'scratch/board-dock-bar',
-      techId: 'v1.2.1 · boarddockbar + dualdock',
+      techId: 'v1.3.0 · boarddockbar + dualdock',
       shortcuts: [],
-      notes: 'LaunchAgents: de.vjbackhaus.boarddockbar (v1.2.1: Dock links, Aufgaben-Board.app + Freizeit-Board.app rechts) und com.johannes.dualdock.'
+      notes: 'LaunchAgents: de.vjbackhaus.boarddockbar (v1.3.0: Dock links, Aufgaben-Board.app + Freizeit-Board.app + Welt-Board.app rechts) und com.johannes.dualdock.'
     },
     {
       id: 'unified-remote',
@@ -719,11 +731,64 @@ window.ATLAS_DEFAULT_DATA = {
       notes: 'Unterordner im Eingangsordner werden automatisch als Album übernommen; Aufnahmedatum wird direkt aus dem DJI-Dateinamen gelesen. Cloud-Vorabprüfung verhindert Doppel-Uploads auch nach Leeren von „Erledigt/“. Sofort-Sync & Anmeldung über Jetzt-Synchronisieren.command / Anmelden.command.'
     },
 
-    /* ===================== INSEL 6: IDEEN-WERKSTATT (4 NÄCHSTE PROJEKTE) ===================== */
+    /* ===================== INSEL 6: WELT, HIMMEL & STAUNEN ===================== */
+    {
+      id: 'welt-board',
+      island: 'welt-kosmos',
+      title: 'Welt-Board (App-Dashboard III)',
+      icon: '🌍',
+      type: 'webapp',
+      status: 'active',
+      x: 116,
+      y: 1564,
+      summary: 'Drittes Dashboard für Himmel, Erde, Geschichte & Staunen mit Live Kosmos-Lage (ISS-Entfernung, NOAA Polarlicht Kp, Weltzeiten), integriertem iOS-Cockpit & eigener Mac-App.',
+      trigger: '',
+      url: 'https://welt.vjbackhaus.de/',
+      repo: 'Jobacke/Welt-Dashboard',
+      techId: 'v1.2.1 · welt.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Eigene native macOS-App (~/Applications/Welt-Board.app + weltboard://) direkt über das 4. Icon in der Mac-Menüleiste (BoardDockBar v1.3.0) startbar. Hostet den Live-3D-Globus (/globus/) nativ als Same-Origin-PWA und startet Himmel-Radar im Vollbild-Cockpit.'
+    },
+    {
+      id: 'himmel-radar',
+      island: 'welt-kosmos',
+      title: 'Himmel-Radar (Live-Luftraum)',
+      icon: '✈️',
+      type: 'webapp',
+      status: 'active',
+      x: 432,
+      y: 1564,
+      summary: 'Live-Flugradar für jeden beliebigen Ort weltweit (iPhone-GPS, Ortssuche oder Karten-Tipp) mit Münchner Luftrettung (Christoph 1, München 1, Christoph Murnau), ISS, NOAA Polarlicht & Open-Meteo Sicht.',
+      trigger: '',
+      url: 'https://radar.vjbackhaus.de/',
+      repo: 'Jobacke/Himmel-Radar (+ Vercel API)',
+      techId: 'v1.0.11 · radar.vjbackhaus.de',
+      shortcuts: [],
+      notes: 'Kombiniert über die eigene Vercel Serverless-API (himmel-radar.vercel.app/api/flights) Live-Daten aus adsb.lol + OpenSky bis 180 km Radius. Fest eingebaute HEMS-Standorte (Harlaching, Großhadern, Murnau), Sichtungs-Logbuch & direkter ‹ Welt-Rücksprung.'
+    },
+    {
+      id: 'live-3d-globus',
+      island: 'welt-kosmos',
+      title: 'Live-3D-Globus (Erde & Reisen)',
+      icon: '🌐',
+      type: 'webapp',
+      status: 'active',
+      x: 748,
+      y: 1564,
+      summary: 'Interaktive 3D-Erdkugel im Weltraum (Three.js + NASA Tag/Nacht-Texturen) mit Sonnen-Zeitreise, Kino-Modus, getrennt geführten Dienstreisen & Privatreisen mit 3D-Flugbögen, Live-ISS & USGS-Erdbeben.',
+      trigger: '',
+      url: 'https://welt.vjbackhaus.de/globus/',
+      repo: 'Jobacke/Welt-Dashboard (/globus)',
+      techId: 'v1.2.0 · welt.vjbackhaus.de/globus',
+      shortcuts: [],
+      notes: 'Beinhaltet alle Dienstreisen (Cyan) & Privatreisen (Gold, inkl. automatisch analysierter Moppedtagebuch-Ziele 2025/26), ⚡ Schnell-Nachtrag (auch mehrere Orte per Komma), separate übersichtliche Vollbild-Reiseliste (📋 Liste) mit Sortierung & smarte 3D-Label-Entzerrung.'
+    },
+
+    /* ===================== INSEL 7: IDEEN-WERKSTATT ===================== */
     {
       id: 'idee-werkstatt',
       island: 'ideen-werkstatt',
-      title: '2. „Wo liegt das?“ Werkstatt-Radar',
+      title: '„Wo liegt das?“ Werkstatt-Radar',
       icon: '🔧',
       type: 'idea',
       status: 'idea',
@@ -732,7 +797,7 @@ window.ATLAS_DEFAULT_DATA = {
       summary: 'Foto-Pins für Keller & Garage, Verleih-Tracker mit WhatsApp-Stubser, TÜV-/Ablauf-Radar & NFC-Kisten.',
       trigger: '',
       url: '',
-      repo: 'Geplant · Nr. 2',
+      repo: 'Geplant',
       techId: 'Idee · Haus + NFC',
       shortcuts: [],
       notes: 'Lässt sich perfekt mit den vorhandenen NFC-Stickern an Kellerboxen und Werkzeugschränken koppeln.'
@@ -740,7 +805,7 @@ window.ATLAS_DEFAULT_DATA = {
     {
       id: 'idee-genuss',
       island: 'ideen-werkstatt',
-      title: '4. Genuss-Kompass & Einkehr-Atlas',
+      title: 'Genuss-Kompass & Einkehr-Atlas',
       icon: '🥨',
       type: 'idea',
       status: 'idea',
@@ -749,15 +814,32 @@ window.ATLAS_DEFAULT_DATA = {
       summary: 'Private Karte der besten Cafés, Biergärten & Einkehr-Tipps + Kühlschrank-Orakel & Biergarten-Wetter-Ampel.',
       trigger: '',
       url: '',
-      repo: 'Geplant · Nr. 4',
+      repo: 'Geplant',
       techId: 'Idee · Genuss + Touren',
       shortcuts: [],
       notes: 'Eigene Tags wie „Mopped-Parkplatz“, „Kuchen 10/10“, „Sonnenterrasse“.'
     },
     {
+      id: 'idee-zeitreise-lupe',
+      island: 'ideen-werkstatt',
+      title: 'Zeitreise-Lupe (Damals & Heute)',
+      icon: '🕰️',
+      type: 'idea',
+      status: 'idea',
+      x: 2056,
+      y: 886,
+      summary: 'Historische bayerische Karten (1850) vs. heutige Satellitenbilder per magischem Vorhang-Schieber & Röntgen-Lupe.',
+      trigger: '',
+      url: '',
+      repo: 'Geplant · Welt-Board',
+      techId: 'Idee · Karten + Geschichte',
+      shortcuts: [],
+      notes: 'Vorgemerkt als nächstes Modul im Welt-Board.'
+    },
+    {
       id: 'idee-jukebox',
       island: 'ideen-werkstatt',
-      title: '5. Die Zeitreise-Jukebox',
+      title: 'Die Zeitreise-Jukebox',
       icon: '📻',
       type: 'idea',
       status: 'idea',
@@ -766,10 +848,44 @@ window.ATLAS_DEFAULT_DATA = {
       summary: 'Retro-Radio mit Jahres-Drehregler (1950–heute): Nr.-1-Hits, damalige Preise, Kuriositäten & Geburtstags-Zeitreise.',
       trigger: '',
       url: '',
-      repo: 'Geplant · Nr. 5',
+      repo: 'Geplant · Welt-Board',
       techId: 'Idee · Nostalgie + Fun',
       shortcuts: [],
       notes: 'Ultimativer Gesprächsstarter für Stammtisch, Gäste und Familienfeiern.'
+    },
+    {
+      id: 'idee-klang-cockpit',
+      island: 'ideen-werkstatt',
+      title: 'Analoges Klang-Cockpit',
+      icon: '🎛️',
+      type: 'idea',
+      status: 'idea',
+      x: 2432,
+      y: 886,
+      summary: 'Haptisches Retro-Mischpult mit VU-Metern: Kaminfeuer, Regen, Alpenbach, Nachtzug & Fokus-Klänge live gemischt.',
+      trigger: '',
+      url: '',
+      repo: 'Geplant · Welt-Board',
+      techId: 'Idee · Audio + Atmosphäre',
+      shortcuts: [],
+      notes: 'Vorgemerkt im Welt-Board.'
+    },
+    {
+      id: 'idee-werkbank-3d',
+      island: 'ideen-werkstatt',
+      title: 'Hologramm-3D-Werkbank',
+      icon: '🔬',
+      type: 'idea',
+      status: 'idea',
+      x: 2432,
+      y: 1134,
+      summary: 'Interaktiver 3D-Schaukasten für .stl/.glb-Modelle mit Live-Schnitt-Ebene, Maß-Telemetrie & Carbon/Alu/Hologramm-Look.',
+      trigger: '',
+      url: '',
+      repo: 'Geplant · Welt-Board',
+      techId: 'Idee · Studio + 3D',
+      shortcuts: [],
+      notes: 'Vorgemerkt im Welt-Board.'
     }
   ],
 
@@ -818,6 +934,14 @@ window.ATLAS_DEFAULT_DATA = {
     { id: 'e-kbrd-sim', from: 'kb-rd', to: 'fallsimulator', label: 'Fall des Tages', kind: 'auto' },
     { id: 'e-kbrd-zna', from: 'kb-rd', to: 'zna-navi', label: 'ZNA Sprache', kind: 'active' },
     { id: 'e-kbrd-wissen', from: 'kb-rd', to: 'wissen-rd', label: 'Vorlesen', kind: 'active' },
+
+    /* Welt, Himmel & Staunen */
+    { id: 'e-board-welt', from: 'app-dashboard', to: 'welt-board', label: 'Board-Wechsler', kind: 'active' },
+    { id: 'e-freizeit-welt', from: 'freizeit-dashboard', to: 'welt-board', label: 'Board-Wechsler', kind: 'active' },
+    { id: 'e-dock-welt', from: 'board-dock-bar', to: 'welt-board', label: 'Mac-Menüleiste', kind: 'auto' },
+    { id: 'e-welt-radar', from: 'welt-board', to: 'himmel-radar', label: 'Live-Cockpit', kind: 'active' },
+    { id: 'e-welt-globus', from: 'welt-board', to: 'live-3d-globus', label: 'Same-Origin PWA', kind: 'active' },
+    { id: 'e-mopped-globus', from: 'moppedtagebuch', to: 'live-3d-globus', label: 'Reiseziele-Analyse', kind: 'auto' },
 
     /* Geplante Ideen-Verbindungen */
     { id: 'e-werkstatt-nfc', from: 'idee-werkstatt', to: 'nfc-sticker', label: 'geplant: NFC-Kisten', kind: 'planned' }
